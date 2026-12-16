@@ -1,0 +1,51 @@
+<!-- 1. A fachada e a história da marca -->
+<img class="fachada" src="img/fachada.jpg" alt="Fachada da Cupkat com o letreiro de gatinho">
+
+<section class="marca">
+  <h2 class="titulo-mao">A marca</h2>
+  <p>
+    A Cupkat nasceu da ideia de que café bom e afeto cabem na mesma xícara.
+    Cada doce é assado no dia, cada embalagem é desenhada à mão e cada cliente
+    tem direito a um lugar ao sol, de preferência com um gato por perto.
+  </p>
+  <a class="pilula" href="#favoritos">peça já</a>
+</section>
+
+<!-- 2. Faixa com palavras passando -->
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho">
+    @for (vez of [1, 2]; track vez) {
+      <span>{{ palavrasDaFaixa }}</span>
+    }
+  </div>
+</div>
+
+<!-- 3. Um dia na Cupkat -->
+<section>
+  <h2 class="titulo-mao titulo-direita">Um dia na Cupkat</h2>
+  <div class="dia">
+    @for (foto of fotosDoDia; track foto.arquivo) {
+      <img [src]="'img/' + foto.arquivo" [alt]="foto.descricao" loading="lazy">
+    }
+  </div>
+</section>
+
+<!-- 4. Banner do gato -->
+<section class="banner">
+  <img src="img/banner-gato.jpg" alt="Gato deitado na mesa ao lado da ecobag e dos copos Cupkat" loading="lazy">
+  <p class="banner-texto">cada detalhe<br>tem bigode</p>
+  <a class="pilula banner-botao" href="#favoritos">conheça nossos produtos</a>
+</section>
+
+<!-- 5. Os favoritos da casa -->
+<section id="favoritos" class="favoritos">
+  <h2 class="titulo-mao">os favoritos da casa</h2>
+  <div class="vitrine">
+    @for (foto of favoritos; track foto.arquivo) {
+      <img [src]="'img/' + foto.arquivo" [alt]="foto.descricao" loading="lazy">
+    }
+  </div>
+  <div class="centro">
+    <a class="pilula" href="#">conheça nosso cardápio</a>
+  </div>
+</section>
