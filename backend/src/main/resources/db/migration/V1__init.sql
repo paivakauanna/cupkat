@@ -1,0 +1,5 @@
+CREATE TABLE category (
+    id BIGSERIAL PRIMARY KEY,
+    slug TEXT NOT NULL UNIQUE,
+    position INT NOT NULL
+);
