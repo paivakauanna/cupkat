@@ -1,0 +1,83 @@
+@let t = i18n.t().pedido;
+
+<main class="pagina">
+  @if (p(); as p) {
+    <ol class="passos" [attr.aria-label]="i18n.t().checkout.passos">
+      <li class="feito"><span aria-hidden="true">✓</span> {{ i18n.t().checkout.passoSacola }}</li>
+      <li class="feito"><span aria-hidden="true">✓</span> {{ i18n.t().checkout.passoDados }}</li>
+      <li [class.feito]="p.status === 'paid'" aria-current="step">
+        <span aria-hidden="true">{{ p.status === 'paid' ? '✓' : '3' }}</span> {{ i18n.t().checkout.passoConfirmacao }}
+      </li>
+    </ol>
+
+    @switch (p.status) {
+      @case ('paid') {
+        <section class="topo-ok">
+          <img src="img/gato-logo.png" alt="">
+          <h1>{{ t.confirmado }}</h1>
+          <p>{{ com(t.ola, p.customerName) }}</p>
+          <p class="codigo">{{ t.codigo }} <strong>{{ p.code }}</strong></p>
+          <p class="quando">{{ quando(p) }}</p>
+        </section>
+      }
+      @case ('pending') {
+        <section class="topo-ok" role="status">
+          <img class="pulando" src="img/cardapio/rosto-linha-marrom.png" alt="">
+          <h1>{{ t.esperando }}</h1>
+          <p>{{ t.esperandoTexto }}</p>
+        </section>
+      }
+      @default {
+        <section class="topo-ok" role="alert">
+          <img src="img/gato-triste.png" alt="">
+          <h1>{{ t.naoPassou }}</h1>
+          <p>{{ t.naoPassouTexto }}</p>
+          <div class="botoes">
+            <button type="button" class="botao" [disabled]="tentando()" (click)="tentarDeNovo()">{{ t.tentar }}</button>
+            <a class="botao-contorno" routerLink="/sacola">{{ t.voltarSacola }}</a>
+          </div>
+        </section>
+      }
+    }
+
+    <section class="detalhe" [attr.aria-label]="t.itens">
+      <h2>{{ t.itens }}</h2>
+      <ul>
+        @for (linha of p.lines; track $index) {
+          <li>
+            <img [src]="'img/' + linha.image" alt="">
+            <span class="nome">
+              {{ linha.quantity }}× {{ linha.name }}
+              @if (linha.options.length) {
+                <small>{{ linha.options.join(' · ') }}</small>
+              }
+            </span>
+            <span>{{ preco(linha.lineTotal, p) }}</span>
+          </li>
+        }
+      </ul>
+      <div class="linha"><span>{{ i18n.t().checkout.subtotal }}</span><span>{{ preco(p.subtotal, p) }}</span></div>
+      @if (p.discount > 0) {
+        <div class="linha"><span>{{ i18n.t().checkout.desconto }}</span><span>− {{ preco(p.discount, p) }}</span></div>
+      }
+      <div class="linha">
+        <span>{{ p.fulfillment === 'delivery' ? i18n.t().checkout.entrega : i18n.t().checkout.retirar }}</span>
+        <span>{{ p.deliveryFee > 0 ? preco(p.deliveryFee, p) : i18n.t().checkout.gratis }}</span>
+      </div>
+      <div class="total"><span>{{ i18n.t().checkout.total }}</span><span>{{ preco(p.total, p) }}</span></div>
+    </section>
+
+    @if (p.simulated) {
+      <p class="aviso-teste">{{ t.simulado }}</p>
+    }
+    <a class="voltar" routerLink="/cardapio">{{ t.voltarCardapio }}</a>
+  } @else if (pedido.error()) {
+    <section class="topo-ok" role="alert">
+      <img src="img/gato-triste.png" alt="">
+      <h1>{{ t.naoAchou }}</h1>
+      <a class="botao-contorno" routerLink="/cardapio">{{ t.voltarCardapio }}</a>
+    </section>
+  } @else {
+    <p class="carregando" role="status">{{ t.carregando }}</p>
+  }
+</main>

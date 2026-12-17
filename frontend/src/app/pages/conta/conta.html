@@ -1,0 +1,124 @@
+@let t = i18n.t().conta;
+
+<main class="pagina">
+  @if (contas.conta(); as c) {
+    <h1>{{ t.oi.replace('{n}', primeiroNome(c.name)) }}</h1>
+
+    <div class="conteudo">
+      <nav class="abas" [attr.aria-label]="t.titulo">
+        @for (a of abas; track a) {
+          <button type="button" [class.on]="aba() === a" [attr.aria-current]="aba() === a ? 'page' : null" (click)="aba.set(a)">
+            {{ t.abas[a] }}
+          </button>
+        }
+        <button type="button" class="sair" (click)="sair()">{{ t.sair }}</button>
+      </nav>
+
+      <section class="painel">
+        @switch (aba()) {
+          @case ('pedidos') {
+            <div class="cartao-ronron">
+              <div>
+                <p class="ronron-titulo">{{ t.ronron }}</p>
+                <p>{{ t.ronronTexto }}</p>
+              </div>
+              <div class="carimbos" role="img" [attr.aria-label]="t.carimbos.replace('{n}', '' + c.stamps)">
+                @for (i of carimbos; track i) {
+                  <span [class.cheio]="i < c.stamps"></span>
+                }
+              </div>
+            </div>
+
+            <h2>{{ t.meusPedidos }}</h2>
+            @if (pedidos.hasValue()) {
+              @if (pedidos.value().length === 0) {
+                <div class="vazio">
+                  <p>{{ t.semPedidos }}</p>
+                  <a class="botao-contorno" routerLink="/cardapio">{{ i18n.t().checkout.verCardapio }}</a>
+                </div>
+              } @else {
+                <div class="tabela">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">{{ t.pedido }}</th>
+                        <th scope="col">{{ t.data }}</th>
+                        <th scope="col">{{ t.itens }}</th>
+                        <th scope="col">{{ t.total }}</th>
+                        <th scope="col">{{ t.status }}</th>
+                        <th scope="col"><span class="so-leitor">{{ t.ver }}</span></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (p of pedidos.value(); track p.code) {
+                        <tr>
+                          <td class="codigo">{{ p.code }}</td>
+                          <td>{{ data(p) }}</td>
+                          <td class="itens">{{ p.items }}</td>
+                          <td>{{ preco(p) }}</td>
+                          <td><span class="selo" [class]="'selo ' + p.status">{{ t.statusNomes[p.status] }}</span></td>
+                          <td><a [routerLink]="['/conta/pedidos', p.code]">{{ t.ver }}</a></td>
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+            } @else if (pedidos.error()) {
+              <p class="erro" role="alert">{{ t.erroPedidos }}</p>
+            } @else {
+              <p role="status">{{ t.carregando }}</p>
+            }
+          }
+
+          @case ('dados') {
+            <form class="formulario" (submit)="salvar($event, 'profile')">
+              <h2>{{ t.abas.dados }}</h2>
+              <label class="campo">{{ i18n.t().entrar.nome }}<input name="nome" required maxlength="80" autocomplete="name" [value]="c.name"></label>
+              <label class="campo">{{ i18n.t().entrar.email }}<input type="email" [value]="c.email" disabled aria-describedby="email-fixo"></label>
+              <span id="email-fixo" class="dica">{{ t.emailFixo }}</span>
+              <label class="campo">{{ i18n.t().entrar.celular }}<input name="celular" type="tel" required pattern="[+0-9 ()\-]{8,30}" autocomplete="tel" [value]="c.phone"></label>
+              <ng-container *ngTemplateOutlet="botaoSalvar" />
+            </form>
+          }
+
+          @case ('endereco') {
+            <form class="formulario" (submit)="salvar($event, 'address')">
+              <h2>{{ t.abas.endereco }}</h2>
+              <p class="dica">{{ t.enderecoTexto }}</p>
+              <div class="dois">
+                <label class="campo">{{ i18n.t().checkout.cep }}<input name="cep" required maxlength="12" autocomplete="postal-code" [value]="c.address?.postcode ?? ''"></label>
+                <label class="campo">{{ i18n.t().checkout.cidade }}<input name="cidade" required maxlength="80" autocomplete="address-level2" [value]="c.address?.city ?? ''"></label>
+              </div>
+              <label class="campo">{{ i18n.t().checkout.rua }}<input name="rua" required maxlength="120" autocomplete="address-line1" [value]="c.address?.street ?? ''"></label>
+              <label class="campo">{{ i18n.t().checkout.complemento }}<input name="complemento" maxlength="80" autocomplete="address-line2" [value]="c.address?.complement ?? ''"></label>
+              <ng-container *ngTemplateOutlet="botaoSalvar" />
+            </form>
+          }
+
+          @case ('avisos') {
+            <form class="formulario" (submit)="salvar($event, 'notifications')">
+              <h2>{{ t.abas.avisos }}</h2>
+              <label class="marcar"><input name="email" type="checkbox" [checked]="c.emailUpdates"> {{ t.avisoEmail }}</label>
+              <label class="marcar"><input name="sms" type="checkbox" [checked]="c.smsUpdates"> {{ t.avisoSms }}</label>
+              <label class="marcar"><input name="novidades" type="checkbox" [checked]="c.marketing"> {{ t.avisoNovidades }}</label>
+              <ng-container *ngTemplateOutlet="botaoSalvar" />
+            </form>
+          }
+        }
+      </section>
+    </div>
+  }
+</main>
+
+<ng-template #botaoSalvar>
+  <div class="salvar">
+    <button type="submit" class="botao" [disabled]="salvando()">{{ i18n.t().conta.salvar }}</button>
+    @if (salvo()) {
+      <span role="status">{{ i18n.t().conta.salvo }}</span>
+    }
+    @if (erro()) {
+      <span class="erro" role="alert">{{ erro() }}</span>
+    }
+  </div>
+</ng-template>

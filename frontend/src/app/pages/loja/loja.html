@@ -1,0 +1,69 @@
+@let t = i18n.t().loja;
+
+<section class="hero">
+  <img src="img/fachada.jpg" [alt]="t.fachadaAlt">
+  <h1>{{ t.titulo }}</h1>
+</section>
+
+<main class="pagina">
+  <div class="historia">
+    <div class="texto">
+      <h2>{{ t.cantinho }}</h2>
+      <p>{{ t.historia1 }}</p>
+      <p>{{ t.historia2 }}</p>
+    </div>
+    <div class="fotos">
+      <img src="img/loja-doces.jpg" [alt]="t.docesAlt">
+      <img src="img/loja-barista.jpg" [alt]="t.baristaAlt">
+    </div>
+  </div>
+
+  <div class="visita">
+    <div class="info">
+      <div>
+        <h2>{{ t.ondeEstamos }}</h2>
+        <address>{{ t.rua }}<br>{{ t.cidade }}</address>
+      </div>
+      <div>
+        <h2>{{ t.horarios }}</h2>
+        <table>
+          <tbody>
+            @for (linha of t.tabela; track linha[0]) {
+              <tr><th scope="row">{{ linha[0] }}</th><td>{{ linha[1] }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="botoes">
+        <a class="botao" routerLink="/cardapio">{{ t.pedirRetirar }}</a>
+        <a class="botao-contorno" routerLink="/contato">{{ t.faleConosco }}</a>
+      </div>
+    </div>
+
+    <!-- Mapa ilustrado (a loja é fictícia, então não aponta para um lugar de verdade) -->
+    <figure class="mapa">
+      <svg viewBox="0 0 600 400" role="img" [attr.aria-label]="t.mapaAlt" preserveAspectRatio="xMidYMid slice">
+        <rect width="600" height="400" fill="#F4EBDD" />
+        <rect x="380" y="250" width="200" height="130" rx="18" fill="#DCE6CF" />
+        <circle cx="430" cy="300" r="14" fill="#C5D4B4" /><circle cx="470" cy="330" r="18" fill="#C5D4B4" /><circle cx="520" cy="290" r="12" fill="#C5D4B4" />
+        <path d="M0 330 C 120 300, 200 360, 320 320 S 520 250, 600 270" stroke="#BFD3DE" stroke-width="26" fill="none" />
+        <g stroke="#fff" stroke-linecap="round" fill="none">
+          <path d="M-10 120 H 610" stroke-width="22" />
+          <path d="M-10 220 H 610" stroke-width="14" />
+          <path d="M140 -10 V 410" stroke-width="18" />
+          <path d="M300 -10 V 410" stroke-width="12" />
+          <path d="M460 -10 V 250" stroke-width="16" />
+          <path d="M40 -10 L 260 410" stroke-width="10" />
+        </g>
+        <text x="20" y="112" font-family="Poppins, sans-serif" font-size="12" fill="#97704A">{{ t.ruaCurta }}</text>
+        <g transform="translate(300 120)">
+          <circle r="34" fill="#8D3C55" opacity=".15" class="pulso" />
+          <path d="M0 0 C -18 -22, -18 -44, 0 -48 C 18 -44, 18 -22, 0 0 Z" fill="#593B32" />
+          <circle cy="-34" r="7" fill="#FFFDF7" />
+          <rect x="-44" y="10" width="88" height="26" rx="13" fill="#fff" stroke="#593B32" stroke-width="1.5" />
+          <text y="28" text-anchor="middle" font-family="Poppins, sans-serif" font-size="13" font-weight="600" fill="#593B32">Cupkat</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</main>

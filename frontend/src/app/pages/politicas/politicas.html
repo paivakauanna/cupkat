@@ -1,0 +1,22 @@
+@let t = i18n.t().politicas;
+@let texto = t.textos[atual()];
+
+<main class="pagina">
+  <h1>{{ t.titulo }}</h1>
+  <div class="abas" role="tablist" [attr.aria-label]="t.titulo">
+    @for (a of abas; track a) {
+      <button type="button" role="tab" [id]="'aba-' + a" [class.on]="atual() === a" [attr.aria-selected]="atual() === a" aria-controls="politica" (click)="atual.set(a)">
+        {{ t.textos[a].titulo }}
+      </button>
+    }
+  </div>
+  <p class="atualizacao">{{ t.atualizacao }}</p>
+
+  <article id="politica" role="tabpanel" [attr.aria-labelledby]="'aba-' + atual()">
+    <h2>{{ texto.titulo }}</h2>
+    @for (secao of texto.secoes; track secao[0]) {
+      <h3>{{ secao[0] }}</h3>
+      <p>{{ secao[1] }}</p>
+    }
+  </article>
+</main>

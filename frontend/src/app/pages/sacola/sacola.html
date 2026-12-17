@@ -1,0 +1,89 @@
+@let t = i18n.t().sacola;
+
+<main class="pagina">
+  <div class="titulo">
+    <h1>{{ t.titulo }}</h1>
+    <span aria-hidden="true"></span>
+    <img src="img/gato-logo.png" alt="">
+  </div>
+
+  @if (vazia()) {
+    <div class="vazia">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p>{{ t.vazioTitulo }}</p>
+      <a class="botao-contorno" routerLink="/cardapio">{{ t.verCardapio }}</a>
+    </div>
+  } @else if (resumo(); as r) {
+    <div class="conteudo">
+      <section class="itens" [attr.aria-label]="t.itens">
+        @for (linha of r.lines; track linha.index + linha.slug) {
+          <div class="linha">
+            <a class="linha-foto" [routerLink]="['/produto', linha.slug]" tabindex="-1">
+              <img [src]="'img/' + linha.image" alt="">
+            </a>
+            <div class="linha-info">
+              <a class="linha-nome" [routerLink]="['/produto', linha.slug]">{{ linha.name }}</a>
+              @if (linha.options.length) {
+                <span class="linha-opcoes">{{ linha.options.join(' · ') }}</span>
+              }
+              <button type="button" class="remover" (click)="sacola.remover(linha.index)">{{ t.remover }}</button>
+            </div>
+            <div class="contador" role="group" [attr.aria-label]="linha.name">
+              <button type="button" [attr.aria-label]="t.menos" [disabled]="linha.quantity === 1" (click)="sacola.mudarQuantidade(linha.index, linha.quantity - 1)">−</button>
+              <span aria-live="polite">{{ linha.quantity }}</span>
+              <button type="button" [attr.aria-label]="t.mais" [disabled]="linha.quantity === max" (click)="sacola.mudarQuantidade(linha.index, linha.quantity + 1)">+</button>
+            </div>
+            <span class="linha-total">{{ preco(linha.lineTotal, r) }}</span>
+          </div>
+        }
+        <a class="continuar" routerLink="/cardapio">{{ t.continuar }}</a>
+      </section>
+
+      <aside class="resumo" [attr.aria-label]="t.resumo">
+        <h2>{{ t.resumo }}</h2>
+        <div class="resumo-linha">
+          <span>{{ t.subtotal }} ({{ textoItens(r.itemCount) }})</span>
+          <span>{{ preco(r.subtotal, r) }}</span>
+        </div>
+        <div class="resumo-linha">
+          <span>{{ t.desconto }}</span>
+          <span>{{ r.discount > 0 ? '− ' + preco(r.discount, r) : '—' }}</span>
+        </div>
+        <div class="resumo-linha">
+          <span>{{ t.entrega }}</span>
+          <span class="suave">{{ t.entregaTexto }}</span>
+        </div>
+
+        @if (r.couponValid && r.coupon) {
+          <p class="cupom-ok">
+            {{ com(t.cupomAplicado, r.coupon) }}
+            <button type="button" (click)="tirarCupom()">{{ t.tirarCupom }}</button>
+          </p>
+        } @else {
+          <form class="cupom" (submit)="aplicarCupom($event)">
+            <label for="cupom" class="so-leitor">{{ t.cupom }}</label>
+            <input id="cupom" [placeholder]="t.cupomExemplo" [value]="cupomDigitado()" (input)="cupomDigitado.set($any($event.target).value)" autocomplete="off">
+            <button type="submit">{{ t.aplicar }}</button>
+          </form>
+          @if (r.coupon && !r.couponValid) {
+            <p class="cupom-erro" role="alert">{{ t.cupomInvalido }}</p>
+          }
+        }
+
+        <div class="resumo-total">
+          <span>{{ t.total }}</span>
+          <span>{{ preco(r.total, r) }}</span>
+        </div>
+        <a class="finalizar" routerLink="/checkout">{{ t.finalizar }}</a>
+        <p class="mollie">{{ t.mollie }}</p>
+      </aside>
+    </div>
+  } @else if (cotacao.error()) {
+    <div class="vazia">
+      <p>{{ t.erro }}</p>
+      <button type="button" class="botao-contorno" (click)="cotacao.reload()">{{ t.tentar }}</button>
+    </div>
+  } @else {
+    <p class="carregando" role="status">{{ t.carregando }}</p>
+  }
+</main>

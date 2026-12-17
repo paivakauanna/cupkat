@@ -1,0 +1,12 @@
+@let t = i18n.t().naoEncontrada;
+
+<main class="pagina">
+  <p class="numero">404</p>
+  <img src="img/gato-triste.png" [alt]="t.gatoAlt">
+  <h1>{{ t.titulo }}</h1>
+  <p>{{ t.texto }}</p>
+  <div class="botoes">
+    <a class="botao" routerLink="/home">{{ t.home }}</a>
+    <a class="botao-contorno" routerLink="/cardapio">{{ t.cardapio }}</a>
+  </div>
+</main>

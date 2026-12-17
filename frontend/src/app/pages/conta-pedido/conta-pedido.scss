@@ -1,0 +1,232 @@
+:host {
+  display: block;
+  background: var(--creme);
+}
+.pagina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 36px clamp(16px, 4vw, 48px) 96px;
+}
+.voltar {
+  color: var(--marrom);
+  font-size: 13px;
+}
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin: 14px 0 32px;
+}
+h1 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.data {
+  color: #6b4c42;
+  font-size: 13px;
+}
+.selo {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.selo.paid {
+  background: #f3e3ea;
+  color: #7a2e46;
+}
+.selo.pending {
+  background: #fbefd9;
+  color: #6b4310;
+}
+.selo.failed,
+.selo.canceled,
+.selo.expired {
+  background: #eee;
+  color: #555;
+}
+.conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+h2 {
+  margin: 0 0 18px;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+/* ---------- Andamento ---------- */
+.andamento {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+ol {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  gap: 16px;
+}
+.trilho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bola {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #cdbba9;
+  border-radius: 50%;
+  background: #fff;
+}
+.linha {
+  flex: 1;
+  width: 2px;
+  min-height: 30px;
+  background: #e5d9cc;
+}
+li.feito .bola {
+  border-color: var(--marrom);
+  background: var(--marrom);
+}
+li.feito .linha {
+  background: var(--marrom);
+}
+li.atual .bola {
+  border-color: var(--vinho);
+  background: #fff;
+  box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 10px var(--vinho);
+}
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 22px;
+}
+.passo-titulo {
+  color: #9a8478;
+  font-size: 15px;
+}
+li.feito .passo-titulo,
+li.atual .passo-titulo {
+  color: var(--marrom);
+  font-weight: 600;
+}
+.passo-quando {
+  color: #6b4c42;
+  font-size: 12.5px;
+}
+
+/* ---------- Recibo ---------- */
+.recibo {
+  flex: 1 1 400px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+}
+.recibo h2 {
+  margin: 0;
+}
+.recibo ul {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.recibo li {
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.recibo li img {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+}
+.nome {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nome small {
+  color: #6b4c42;
+  font-size: 12px;
+}
+.contas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #e5d9cc;
+}
+.linha-valor {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.linha-valor.total {
+  padding-top: 10px;
+  border-top: 1px solid #e5d9cc;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pagamento {
+  padding: 12px 14px;
+  background: var(--creme);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.botoes button {
+  flex: 1 1 160px;
+  min-height: 48px;
+  font: 500 14px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.botao {
+  border: 0;
+  background: var(--marrom);
+  color: #fff;
+}
+.botao-contorno {
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+  color: var(--marrom);
+}
+.erro {
+  color: var(--vinho);
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    padding: 28px 16px 64px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+}

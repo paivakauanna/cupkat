@@ -1,0 +1,64 @@
+@let t = i18n.t().contato;
+
+<main class="pagina">
+  <div class="titulo">
+    <h1>{{ t.titulo }}</h1>
+    <span aria-hidden="true"></span>
+  </div>
+  <p class="intro">{{ t.intro }}</p>
+
+  <div class="conteudo">
+    <div class="formulario">
+      @if (!enviado()) {
+        <form (submit)="enviar($event)">
+          <label class="campo">{{ t.nome }}<input name="nome" required maxlength="80" autocomplete="name"></label>
+          <label class="campo">{{ t.email }}<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+          <label class="campo">{{ t.assunto }}
+            <select name="assunto">
+              @for (a of assuntos; track a) {
+                <option [value]="a">{{ t.assuntos[a] }}</option>
+              }
+            </select>
+          </label>
+          <label class="campo">{{ t.pedido }}<input name="pedido" maxlength="12" placeholder="CK-0000"></label>
+          <label class="campo largo">{{ t.mensagem }}<textarea name="mensagem" rows="6" required maxlength="2000"></textarea></label>
+          <!-- Escondido de pessoas: só robôs preenchem -->
+          <input class="pote" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="largo enviar">
+            <button type="submit" class="botao" [disabled]="enviando()">{{ t.enviar }}</button>
+            @if (erro()) {
+              <span class="erro" role="alert">{{ t.erro }}</span>
+            }
+          </div>
+        </form>
+      } @else {
+        <div class="recebida" role="status">
+          <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+          <div>
+            <p class="recebida-titulo">{{ t.recebida }}</p>
+            <p>{{ t.recebidaTexto }}</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <aside>
+      <div class="outros">
+        <p class="outros-titulo">{{ t.outros }}</p>
+        <span>WhatsApp: +31 6 0000 0000</span>
+        <span>E-mail: oi&#64;cupkat.example</span>
+        <span>Instagram: &#64;cupkat</span>
+        <span>{{ i18n.t().menu.horario }}</span>
+      </div>
+      <div class="faq">
+        <h2>{{ t.faq }}</h2>
+        @for (item of t.perguntas; track item[0]; let primeira = $first) {
+          <details [open]="primeira">
+            <summary>{{ item[0] }}</summary>
+            <p>{{ item[1] }}</p>
+          </details>
+        }
+      </div>
+    </aside>
+  </div>
+</main>

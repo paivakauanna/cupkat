@@ -1,0 +1,302 @@
+:host {
+  display: block;
+  background: var(--creme);
+}
+
+.pagina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 48px) 96px;
+}
+
+/* ---------- Título com linha e gatinho ---------- */
+.titulo {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.titulo h1 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.titulo span {
+  flex: 1;
+  height: 1.5px;
+  background: var(--marrom);
+}
+.titulo img {
+  width: 48px;
+}
+
+.conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* ---------- Itens ---------- */
+.itens {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5d9cc;
+}
+.linha-foto img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+}
+.linha-info {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.linha-nome {
+  color: var(--marrom);
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 34px;
+  line-height: 1;
+  text-decoration: none;
+}
+.linha-nome:hover {
+  color: var(--vinho);
+}
+.linha-opcoes {
+  color: #6b4c42;
+  font-size: 12.5px;
+}
+.remover {
+  align-self: flex-start;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--vinho);
+  font: 12.5px 'Poppins', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.contador {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+}
+.contador button {
+  width: 40px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--marrom);
+  font-size: 18px;
+  cursor: pointer;
+}
+.contador button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.contador span {
+  min-width: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+.linha-total {
+  width: 96px;
+  font-weight: 500;
+  text-align: right;
+}
+.continuar {
+  align-self: flex-start;
+  margin-top: 20px;
+  color: var(--marrom);
+  font-size: 13px;
+}
+
+/* ---------- Resumo ---------- */
+.resumo {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+}
+.resumo h2 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+}
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.suave {
+  color: #6b4c42;
+}
+.cupom {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.cupom input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid #cdbba9;
+  color: var(--marrom);
+  font: 14px 'Poppins', sans-serif;
+}
+.cupom input:focus {
+  outline: 2px solid var(--marrom);
+  outline-offset: -1px;
+}
+.cupom button {
+  height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+  color: var(--marrom);
+  font: 500 13px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.cupom-ok,
+.cupom-erro {
+  margin: 0;
+  font-size: 13px;
+}
+.cupom-ok button {
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--vinho);
+  font: 13px 'Poppins', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cupom-erro {
+  color: var(--vinho);
+}
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 14px;
+  border-top: 1px solid #e5d9cc;
+  font-weight: 600;
+}
+.resumo-total span:last-child {
+  font-size: 24px;
+}
+.finalizar {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  text-decoration: none;
+  border: 0;
+  background: var(--marrom);
+  color: #fff;
+  font: 500 15px 'Poppins', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.finalizar:hover {
+  background: #3f2923;
+}
+.mollie {
+  margin: 0;
+  color: #6b4c42;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* ---------- Vazia / carregando ---------- */
+.vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 48px 0;
+  text-align: center;
+}
+.vazia img {
+  width: 90px;
+}
+.vazia p {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 40px;
+  line-height: 1.1;
+}
+.botao-contorno {
+  padding: 12px 24px;
+  border: 1.5px solid var(--marrom);
+  border-radius: 999px;
+  background: none;
+  color: var(--marrom);
+  font: 500 13px 'Poppins', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.carregando {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 14px;
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .pagina {
+    padding: 24px 16px 64px;
+  }
+  .titulo h1 {
+    font-size: 52px;
+  }
+  .linha {
+    gap: 12px;
+  }
+  .linha-foto img {
+    width: 76px;
+    height: 76px;
+  }
+  .linha-info {
+    flex-basis: calc(100% - 100px);
+  }
+  .linha-total {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finalizar {
+    transition: none;
+  }
+}

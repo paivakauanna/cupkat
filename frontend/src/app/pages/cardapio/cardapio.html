@@ -1,0 +1,179 @@
+@let t = i18n.t().cardapio;
+
+<!-- Aviso no topo (dá para fechar) -->
+@if (avisoVisivel()) {
+  <div class="aviso" role="note">
+    <svg class="patinha" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+    <span>{{ t.aviso }}</span>
+    <a href="#promocoes">{{ t.avisoLink }}</a>
+    <button type="button" class="aviso-fechar" [attr.aria-label]="t.fecharAviso" (click)="avisoVisivel.set(false)">×</button>
+  </div>
+}
+
+<!-- Foto grande com o título -->
+<div class="hero">
+  <img src="img/cardapio/hero.jpg" [alt]="t.altHero">
+  <h1>{{ t.titulo }}</h1>
+</div>
+
+<main class="conteudo">
+  <!-- Divisória com o gatinho espiando -->
+  <div class="divisoria" aria-hidden="true">
+    <span></span><img src="img/cardapio/peek-marrom.png" alt=""><span></span>
+  </div>
+
+  <!-- Categorias -->
+  <div class="categorias" role="group" [attr.aria-label]="t.categorias">
+    @for (c of categorias; track c) {
+      <button type="button" class="cat" [class.ativa]="categoria() === c" [attr.aria-pressed]="categoria() === c" (click)="categoria.set(c)">
+        {{ t.cat[c] }}
+      </button>
+    }
+  </div>
+
+  <!-- Barra de filtros -->
+  <div class="barra">
+    <div class="barra-linha">
+      <button type="button" class="chip" [class.ativa]="filtrosAbertos() || filtrosAtivos() > 0" [attr.aria-expanded]="filtrosAbertos()" aria-controls="painel-filtros" (click)="filtrosAbertos.set(!filtrosAbertos())">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        {{ t.filtros }}
+        @if (filtrosAtivos() > 0) {
+          <span class="bolinha">{{ filtrosAtivos() }}</span>
+        }
+      </button>
+
+      <div class="ordem">
+        <button type="button" class="chip" [attr.aria-expanded]="ordemAberta()" (click)="ordemAberta.set(!ordemAberta())">
+          {{ t.ordenar }}: {{ t.ordens[ordem()] }}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path [attr.d]="ordemAberta() ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'"/></svg>
+        </button>
+        @if (ordemAberta()) {
+          <div class="ordem-menu" role="menu">
+            @for (o of ordens; track o) {
+              <button type="button" role="menuitemradio" [attr.aria-checked]="ordem() === o" [class.ativa]="ordem() === o" (click)="escolherOrdem(o)">{{ t.ordens[o] }}</button>
+            }
+          </div>
+        }
+      </div>
+
+      <span class="separador" aria-hidden="true"></span>
+
+      <!-- atalhos rápidos -->
+      <button type="button" class="chip" [class.ativa]="dieta() === 'vegan'" [attr.aria-pressed]="dieta() === 'vegan'" (click)="alternarDieta('vegan')">{{ t.dietas.vegan }}</button>
+      <button type="button" class="chip" [class.ativa]="dieta() === 'vegetarian'" [attr.aria-pressed]="dieta() === 'vegetarian'" (click)="alternarDieta('vegetarian')">{{ t.dietas.vegetarian }}</button>
+      <button type="button" class="chip" [class.ativa]="preco() === 'ate'" [attr.aria-pressed]="preco() === 'ate'" (click)="alternarPreco('ate')">{{ t.precos.ate }}</button>
+
+      <span class="contagem" aria-live="polite">{{ textoQuantidade(quantidade()) }}</span>
+      @if (temFiltro()) {
+        <button type="button" class="limpar" (click)="limparFiltros()">{{ t.limpar }}</button>
+      }
+    </div>
+
+    @if (filtrosAbertos()) {
+      <section id="painel-filtros" class="painel" [attr.aria-label]="t.filtros">
+        <div class="painel-linha">
+          <span class="rotulo">{{ t.dieta }}</span>
+          @for (d of dietas; track d) {
+            <button type="button" class="chip" [class.ativa]="dieta() === d" [attr.aria-pressed]="dieta() === d" (click)="dieta.set(d)">{{ t.dietas[d] }}</button>
+          }
+        </div>
+        <div class="painel-linha">
+          <span class="rotulo">{{ t.preco }}</span>
+          @for (p of precos; track p) {
+            <button type="button" class="chip" [class.ativa]="preco() === p" [attr.aria-pressed]="preco() === p" (click)="preco.set(p)">{{ t.precos[p] }}</button>
+          }
+        </div>
+        <div class="painel-acoes">
+          <button type="button" class="botao-contorno" (click)="limparFiltros()">{{ t.limpar }}</button>
+          <button type="button" class="botao-vinho" (click)="filtrosAbertos.set(false)">{{ t.ver }} {{ textoQuantidade(quantidade()) }}</button>
+        </div>
+      </section>
+    }
+  </div>
+
+  <!-- Carregando / erro / vazio -->
+  @if (produtos.isLoading() && produtos.value().length === 0) {
+    <p class="estado">{{ t.carregando }}</p>
+  } @else if (produtos.error()) {
+    <div class="estado">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p>{{ t.erro }}</p>
+      <button type="button" class="botao-contorno" (click)="produtos.reload()">{{ t.tentar }}</button>
+    </div>
+  } @else if (quantidade() === 0) {
+    <div class="estado">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p class="estado-titulo">{{ t.vazioTitulo }}</p>
+      <p>{{ t.vazioTexto }}</p>
+    </div>
+  }
+
+  <!-- As seções, cada uma com seu carrossel -->
+  @for (secao of secoes(); track secao.slug; let i = $index) {
+    <section class="secao">
+      <h2>{{ t.secao[secao.slug] }}</h2>
+      <div class="carrossel" [class.grade]="emGrade()">
+        <button type="button" class="pata pata-voltar" [attr.aria-label]="t.anteriores" (click)="rolar(trilho, -1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+        </button>
+
+        <div class="trilho" #trilho>
+          @for (p of secao.itens; track p.slug) {
+            <article class="card">
+              <a class="card-foto" [routerLink]="['/produto', p.slug]" tabindex="-1">
+                <img [src]="'img/' + p.image" [alt]="p.name" loading="lazy">
+              </a>
+              @if (p.favorite) {
+                <span class="selo"><img src="img/cardapio/head-vinho.png" alt="">{{ t.favorito }}</span>
+              }
+              <div class="card-corpo">
+                <h3><a [routerLink]="['/produto', p.slug]">{{ p.name }}</a></h3>
+                <p>{{ p.description }}</p>
+                <div class="card-pe">
+                  <span class="preco">{{ formatarPreco(p) }}</span>
+                  <a class="mais" [routerLink]="['/produto', p.slug]" [attr.aria-label]="t.adicionar + ': ' + p.name">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <button type="button" class="pata" [attr.aria-label]="t.proximos" (click)="rolar(trilho, 1)">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Banner de promoções, depois da 2ª seção -->
+    @if (mostrarPromos() && i === 1) {
+      @let promoAtiva = promo();
+      <section id="promocoes" class="promos" aria-roledescription="carrossel" [attr.aria-label]="t.promocoes">
+        <div class="promo">
+          <img [src]="'img/cardapio/' + promoAtiva.imagem" [alt]="promoAtiva.alt">
+          <div class="promo-texto">
+            <span class="promo-selo">{{ promoAtiva.selo }}</span>
+            <h2>{{ promoAtiva.titulo }}</h2>
+            <p>{{ promoAtiva.texto }}</p>
+            <p class="promo-preco"><s>{{ promoAtiva.de }}</s> <strong>{{ promoAtiva.por }}</strong></p>
+            <a class="botao-vinho" [routerLink]="['/produto', promoAtiva.slug]">{{ promoAtiva.botao }}</a>
+          </div>
+          <button type="button" class="pata pata-branca pata-voltar promo-voltar" [attr.aria-label]="t.promoAnterior" (click)="mudarPromo(-1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+          </button>
+          <button type="button" class="pata pata-branca promo-avancar" [attr.aria-label]="t.promoProxima" (click)="mudarPromo(1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+          </button>
+        </div>
+        <div class="promo-pontos">
+          @for (item of t.promos; track item.slug; let k = $index) {
+            <button type="button" [attr.aria-label]="item.titulo" [attr.aria-current]="k === promoAtual() % t.promos.length" (click)="promoAtual.set(k)">
+              <span class="ponto" [class.ativo]="k === promoAtual() % t.promos.length"></span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+  }
+</main>

@@ -1,0 +1,82 @@
+@let t = i18n.t().contaPedido;
+
+<main class="pagina">
+  <a class="voltar nao-imprimir" routerLink="/conta">{{ t.voltar }}</a>
+
+  @if (p(); as p) {
+    <div class="cabeca">
+      <h1>{{ t.pedido }} {{ p.code }}</h1>
+      <span [class]="'selo ' + p.status">{{ i18n.t().conta.statusNomes[p.status] }}</span>
+      <span class="data">{{ data(p.createdAt) }}</span>
+    </div>
+
+    <div class="conteudo">
+      <section class="andamento nao-imprimir" [attr.aria-label]="t.andamento">
+        <h2>{{ t.andamento }}</h2>
+        <ol>
+          @for (passo of passos(); track $index; let ultimo = $last) {
+            <li [class.feito]="passo.feito" [class.atual]="passo.atual" [attr.aria-current]="passo.atual ? 'step' : null">
+              <div class="trilho">
+                <span class="bola"></span>
+                @if (!ultimo) {
+                  <span class="linha"></span>
+                }
+              </div>
+              <div class="texto">
+                <span class="passo-titulo">{{ passo.titulo }}</span>
+                @if (passo.quando) {
+                  <span class="passo-quando">{{ passo.quando }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+
+      <section class="recibo" [attr.aria-label]="t.recibo">
+        <h2>{{ t.recibo }}</h2>
+        <ul>
+          @for (linha of p.lines; track $index) {
+            <li>
+              <img [src]="'img/' + linha.image" alt="">
+              <span class="nome">
+                {{ linha.quantity }}× {{ linha.name }}
+                @if (linha.options.length) {
+                  <small>{{ linha.options.join(' · ') }}</small>
+                }
+              </span>
+              <span>{{ preco(linha.lineTotal, p) }}</span>
+            </li>
+          }
+        </ul>
+        <div class="contas">
+          <div class="linha-valor"><span>{{ i18n.t().checkout.subtotal }}</span><span>{{ preco(p.subtotal, p) }}</span></div>
+          @if (p.discount > 0) {
+            <div class="linha-valor"><span>{{ i18n.t().checkout.desconto }}</span><span>− {{ preco(p.discount, p) }}</span></div>
+          }
+          <div class="linha-valor">
+            <span>{{ p.fulfillment === 'delivery' ? i18n.t().checkout.entrega : i18n.t().checkout.retirar }}</span>
+            <span>{{ p.deliveryFee > 0 ? preco(p.deliveryFee, p) : i18n.t().checkout.gratis }}</span>
+          </div>
+          <div class="linha-valor total"><span>{{ i18n.t().checkout.total }}</span><span>{{ preco(p.total, p) }}</span></div>
+        </div>
+        @if (p.status === 'paid') {
+          <div class="pagamento">
+            {{ p.simulated ? t.pagoSimulado : t.pagoMollie }}
+            @if (p.paymentId) {
+              <br>{{ t.idPagamento }} <code>{{ p.paymentId }}</code>
+            }
+          </div>
+        }
+        <div class="botoes nao-imprimir">
+          <button type="button" class="botao-contorno" (click)="imprimir()">{{ t.imprimir }}</button>
+          <button type="button" class="botao" (click)="pedirDeNovo(p)">{{ t.pedirDeNovo }}</button>
+        </div>
+      </section>
+    </div>
+  } @else if (pedido.error()) {
+    <p class="erro" role="alert">{{ t.naoAchou }}</p>
+  } @else {
+    <p role="status">{{ i18n.t().pedido.carregando }}</p>
+  }
+</main>

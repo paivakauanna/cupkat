@@ -1,0 +1,258 @@
+:host {
+  display: block;
+  background: var(--creme);
+}
+/* A página ocupa a tela inteira, do topo (72px) até embaixo */
+.pagina {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);
+}
+
+/* ---------- Foto ---------- */
+.foto {
+  position: relative;
+  flex: 1 1 420px;
+  min-width: 0;
+  min-height: 320px;
+}
+.foto {
+  overflow: hidden;
+}
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.foto img.ativa {
+  opacity: 1;
+}
+/* Escurece um pouco embaixo, para a frase aparecer em qualquer foto */
+.foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 45%);
+  pointer-events: none;
+}
+.pontos {
+  position: absolute;
+  z-index: 2;
+  right: 32px;
+  bottom: 40px;
+  display: flex;
+  gap: 4px;
+}
+.pontos button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.pontos button::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: auto;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+}
+.pontos button.on::before {
+  background: #fff;
+}
+.foto p {
+  position: absolute;
+  z-index: 2;
+  left: 40px;
+  bottom: 36px;
+  margin: 0;
+  color: #fff;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 56px;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Formulário ---------- */
+/* Formulário no meio da metade direita */
+.lado {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px clamp(20px, 5vw, 72px);
+}
+.caixa {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.abas {
+  display: flex;
+}
+.abas button {
+  flex: 1;
+  min-height: 48px;
+  border: 0;
+  border-bottom: 2px solid #e5d9cc;
+  background: none;
+  color: #6b4c42;
+  font: 500 15px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.abas button.on {
+  border-bottom-color: var(--marrom);
+  color: var(--marrom);
+  font-weight: 600;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+h1 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.campo input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid #cdbba9;
+  background: #fff;
+  color: var(--marrom);
+  font: 400 14px 'Poppins', sans-serif;
+}
+.campo input:focus {
+  outline: 2px solid var(--marrom);
+  outline-offset: -1px;
+}
+.dica {
+  color: #6b4c42;
+  font-size: 12px;
+  font-weight: 400;
+}
+.dois {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.linha {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.marcar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.marcar input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--marrom);
+}
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--marrom);
+  font: 13px 'Poppins', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.botao {
+  min-height: 52px;
+  border: 0;
+  background: var(--marrom);
+  color: #fff;
+  font: 500 15px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.erro {
+  margin: 0;
+  color: var(--vinho);
+  font-size: 13px;
+}
+.aviso {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--linha);
+  font-size: 13px;
+}
+.sem-conta {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.sem-conta a {
+  color: var(--marrom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foto img {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    min-height: 0;
+  }
+  .pontos {
+    top: 10px;
+    right: 10px;
+    bottom: auto;
+  }
+  .foto {
+    flex-basis: 100%;
+    min-height: 220px;
+  }
+  .foto p {
+    left: 16px;
+    bottom: 20px;
+    font-size: 38px;
+  }
+  .lado {
+    padding: 32px 16px 48px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+  .dois {
+    grid-template-columns: 1fr;
+  }
+}

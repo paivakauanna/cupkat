@@ -1,0 +1,632 @@
+:host {
+  display: block;
+  background: #fff;
+}
+
+/* ---------- Aviso no topo ---------- */
+.aviso {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 6px 48px;
+  background: var(--creme);
+  border-bottom: 1px solid var(--linha);
+  font-size: 12.5px;
+  text-align: center;
+}
+.patinha {
+  fill: var(--vinho);
+  flex: none;
+}
+.aviso a {
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+.aviso-fechar {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--marrom);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* ---------- Foto grande ---------- */
+.hero {
+  position: relative;
+  aspect-ratio: 21 / 9; /* o mesmo tamanho da foto da fachada na Home */
+  overflow: hidden;
+}
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(40, 24, 18, 0.22); /* a mesma camada escura da Home */
+}
+.hero h1 {
+  position: absolute;
+  z-index: 1;
+  right: clamp(16px, 3vw, 40px);
+  bottom: 36px;
+  margin: 0;
+  color: #fff;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 76px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.conteudo {
+  padding: 56px clamp(16px, 3.5vw, 46px) 72px;
+}
+
+/* ---------- Divisória com o gatinho ---------- */
+.divisoria {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 44px;
+}
+.divisoria span {
+  flex: 1;
+  height: 4px;
+  margin-bottom: 1px;
+  border-radius: 2px;
+  background: var(--marrom);
+}
+.divisoria img {
+  width: 150px;
+  margin: 0 -6px;
+}
+
+/* ---------- Categorias ---------- */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.cat {
+  min-height: 48px;
+  border: 1px solid #d9c8b8;
+  background: #fff;
+  color: var(--marrom);
+  font: 400 16px 'Poppins', sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cat:hover {
+  border-color: var(--marrom);
+}
+.cat.ativa {
+  border-color: var(--marrom);
+  background: var(--marrom);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ---------- Barra de filtros ---------- */
+.barra {
+  margin-bottom: 40px;
+}
+.barra-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #d9c8b8;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--marrom);
+  font: 400 13px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.chip.ativa {
+  border-color: var(--marrom);
+  background: var(--marrom);
+  color: #fff;
+  font-weight: 500;
+}
+.bolinha {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--vinho);
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.separador {
+  width: 1px;
+  height: 24px;
+  margin: 0 4px;
+  background: #e6d5c3;
+}
+.contagem {
+  margin-left: auto;
+  font-size: 13px;
+}
+.limpar {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--vinho);
+  font: 500 13px 'Poppins', sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ordem {
+  position: relative;
+}
+.ordem-menu {
+  position: absolute;
+  z-index: 5;
+  top: 44px;
+  left: 0;
+  min-width: 220px;
+  padding: 6px;
+  background: #fff;
+  border: 1.5px solid #e6d5c3;
+  box-shadow: 0 8px 24px rgba(40, 24, 18, 0.14);
+}
+.ordem-menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  background: #fff;
+  color: var(--marrom);
+  font: 400 13px 'Poppins', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.ordem-menu button.ativa {
+  background: var(--creme);
+  color: var(--vinho);
+  font-weight: 600;
+}
+
+.painel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 20px 22px;
+  border: 1px solid var(--linha);
+  background: var(--creme);
+}
+.painel-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.rotulo {
+  min-width: 84px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.painel-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+.botao-contorno,
+.botao-vinho {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 20px;
+  font: 500 13px 'Poppins', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao-contorno {
+  border: 1.5px solid var(--marrom);
+  background: #fff;
+  color: var(--marrom);
+}
+.botao-vinho {
+  border: 0;
+  background: var(--vinho);
+  color: #fff;
+}
+
+/* ---------- Estados: carregando, erro, vazio ---------- */
+.estado {
+  padding: 40px 0 60px;
+  text-align: center;
+  font-size: 14px;
+}
+.estado img {
+  width: 96px;
+  margin: 0 auto 10px;
+}
+.estado-titulo {
+  margin: 0 0 8px;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 40px;
+  line-height: 1;
+}
+
+/* ---------- Seções e carrossel ---------- */
+.secao {
+  margin-bottom: 64px;
+}
+.secao h2 {
+  margin: 0 0 18px;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 46px;
+  font-weight: 400;
+  line-height: 1;
+}
+.carrossel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trilho {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 16px) / 4); /* 4 cartões por vez */
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* esconde a barra de rolagem */
+}
+.trilho::-webkit-scrollbar {
+  display: none;
+}
+.pata {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  fill: var(--caramelo);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.pata:hover {
+  transform: scale(1.12);
+}
+.pata-voltar svg {
+  transform: scaleX(-1);
+}
+
+/* Em grade: todos os cartões aparecem, quebrando linha, sem setas */
+.carrossel.grade .pata {
+  display: none;
+}
+.carrossel.grade .trilho {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 24px;
+  overflow: visible;
+}
+
+/* ---------- Cartão do produto ---------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--creme);
+  scroll-snap-align: start;
+}
+.card-foto {
+  display: block;
+  overflow: hidden;
+}
+.card-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+.card:hover .card-foto img {
+  transform: scale(1.04);
+}
+.selo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  background: var(--creme);
+  font-size: 11px;
+  font-weight: 500;
+}
+.selo img {
+  width: 13px;
+}
+.card-corpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+}
+.card h3 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.card p {
+  display: -webkit-box;
+  min-height: 39px;
+  margin: 0;
+  overflow: hidden;
+  color: #7a5d52;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.card-pe {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+.preco {
+  font-size: 15px;
+  font-weight: 500;
+}
+.mais {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--marrom);
+  color: #fff;
+  transition: background 0.2s;
+}
+.mais:hover {
+  background: #3f2923;
+  color: #fff;
+}
+
+/* ---------- Banner de promoções ---------- */
+.promos {
+  margin: 8px calc(-1 * clamp(16px, 3.5vw, 46px)) 60px;
+}
+.promo {
+  position: relative;
+  height: 520px; /* a mesma altura do banner do gato na Home */
+  overflow: hidden;
+}
+.promo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(40, 24, 18, 0.72) 0%, rgba(40, 24, 18, 0.35) 45%, rgba(40, 24, 18, 0) 75%);
+}
+.promo-texto {
+  position: absolute;
+  z-index: 1;
+  left: clamp(24px, 6vw, 84px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-width: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  color: #fff;
+}
+.promo-selo {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--creme);
+  color: var(--vinho);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.promo-texto h2 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 68px;
+  font-weight: 400;
+  line-height: 0.95;
+}
+.promo-texto p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.promo-preco s {
+  margin-right: 8px;
+  opacity: 0.75;
+}
+.promo-preco strong {
+  font-size: 24px;
+}
+.pata-branca {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  fill: #fff;
+}
+.promo-voltar {
+  left: 8px;
+  transform: translateY(-50%);
+}
+.promo-avancar {
+  right: 8px;
+  transform: translateY(-50%);
+}
+.promo-voltar:hover,
+.promo-avancar:hover {
+  transform: translateY(-50%) scale(1.12);
+}
+.promo-pontos {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 6px;
+}
+.promo-pontos button {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ponto {
+  width: 15px;
+  height: 13px;
+  background: url('/img/cardapio/head-caramelo.png') center / contain no-repeat;
+  opacity: 0.45;
+}
+.ponto.ativo {
+  background-image: url('/img/cardapio/head-vinho.png');
+  opacity: 1;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 640px) {
+  .aviso {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    padding: 8px 44px 8px 16px;
+    font-size: 12px;
+    text-align: left;
+  }
+  .hero {
+    aspect-ratio: 4 / 3; /* igual à fachada da Home no celular */
+  }
+  .hero h1 {
+    bottom: 18px;
+    font-size: 52px;
+  }
+  .divisoria img {
+    width: 110px;
+  }
+  /* categorias viram uma fileira que rola para o lado */
+  .categorias {
+    display: flex;
+    gap: 8px;
+    margin: 0 -16px 24px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .cat {
+    flex: none;
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
+  }
+  .contagem {
+    margin-left: 0;
+    width: 100%;
+  }
+  .secao h2 {
+    font-size: 36px;
+  }
+  /* no celular o carrossel é com o dedo: sem setas, cartões maiores */
+  .carrossel .pata {
+    display: none;
+  }
+  .trilho {
+    grid-auto-columns: 74%;
+    gap: 12px;
+    margin-right: -16px;
+  }
+  .carrossel.grade .trilho {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-right: 0;
+  }
+  .carrossel.grade .card h3 {
+    font-size: 24px;
+  }
+  .promo {
+    height: 460px;
+  }
+  .promo::after {
+    background: linear-gradient(0deg, rgba(40, 24, 18, 0.8) 0%, rgba(40, 24, 18, 0.4) 55%, rgba(40, 24, 18, 0) 85%);
+  }
+  .promo-texto {
+    left: 20px;
+    right: 20px;
+    top: auto;
+    bottom: 28px;
+    transform: none;
+  }
+  .promo-texto h2 {
+    font-size: 46px;
+  }
+  .pata-branca {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-foto img,
+  .pata {
+    transition: none;
+  }
+}

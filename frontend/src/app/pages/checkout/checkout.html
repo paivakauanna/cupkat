@@ -1,0 +1,149 @@
+@let t = i18n.t().checkout;
+
+<main class="pagina">
+  <ol class="passos" [attr.aria-label]="t.passos">
+    <li class="feito"><span aria-hidden="true">✓</span> {{ t.passoSacola }}</li>
+    <li class="atual" aria-current="step"><span aria-hidden="true">2</span> {{ t.passoDados }}</li>
+    <li><span aria-hidden="true">3</span> {{ t.passoConfirmacao }}</li>
+  </ol>
+
+  <div class="titulo">
+    <h1>{{ t.titulo }}</h1>
+    <span aria-hidden="true"></span>
+    <img src="img/gato-logo.png" alt="">
+  </div>
+
+  @if (vazia()) {
+    <div class="vazia">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p>{{ t.vazia }}</p>
+      <a class="botao-contorno" routerLink="/cardapio">{{ t.verCardapio }}</a>
+    </div>
+  } @else {
+    <form class="conteudo" (submit)="pagar($event)">
+      <div class="etapas">
+        <!-- 1. Seus dados -->
+        <fieldset>
+          <legend>{{ t.dados }}</legend>
+          @if (contas.conta(); as c) {
+            <p class="conta-aviso largo">{{ t.logadoComo }} <strong>{{ c.email }}</strong></p>
+          } @else if (contas.conta() === null) {
+            <p class="conta-aviso largo">{{ t.jaTemConta }} <a routerLink="/entrar" [queryParams]="{ voltar: '/checkout' }">{{ t.entrarLink }}</a></p>
+          }
+          <div class="campo largo">
+            <label for="nome">{{ t.nome }}</label>
+            <input id="nome" required maxlength="80" autocomplete="name" [value]="nome()" (input)="campo(nome, $event)">
+          </div>
+          <div class="campo">
+            <label for="email">{{ t.email }}</label>
+            <input id="email" type="email" required maxlength="120" autocomplete="email" [value]="email()" (input)="campo(email, $event)">
+          </div>
+          <div class="campo">
+            <label for="celular">{{ t.celular }}</label>
+            <input id="celular" type="tel" required pattern="[+0-9 ()\-]{8,30}" autocomplete="tel" [placeholder]="t.celularExemplo" [value]="celular()" (input)="campo(celular, $event)">
+          </div>
+          <label class="marcar largo">
+            <input type="checkbox" [checked]="sms()" (change)="sms.set($any($event.target).checked)">
+            {{ t.sms }}
+          </label>
+        </fieldset>
+
+        <!-- 2. Como quer receber -->
+        <fieldset>
+          <legend>{{ t.receber }}</legend>
+          <div class="opcoes largo" role="radiogroup">
+            <label class="opcao" [class.escolhida]="modo() === 'pickup'">
+              <input type="radio" name="modo" value="pickup" [checked]="modo() === 'pickup'" (change)="modo.set('pickup')">
+              <strong>{{ t.retirar }}</strong>
+              <span>{{ t.retirarInfo }}</span>
+            </label>
+            <label class="opcao" [class.escolhida]="modo() === 'delivery'">
+              <input type="radio" name="modo" value="delivery" [checked]="modo() === 'delivery'" (change)="modo.set('delivery')">
+              <strong>{{ t.entrega }}</strong>
+              <span>{{ precoEntrega() }} · {{ t.entregaInfo }}</span>
+            </label>
+          </div>
+
+          @if (modo() === 'delivery') {
+            <div class="campo">
+              <label for="cep">{{ t.cep }}</label>
+              <input id="cep" required maxlength="12" autocomplete="postal-code" [value]="cep()" (input)="campo(cep, $event)">
+            </div>
+            <div class="campo">
+              <label for="cidade">{{ t.cidade }}</label>
+              <input id="cidade" required maxlength="80" autocomplete="address-level2" [value]="cidade()" (input)="campo(cidade, $event)">
+            </div>
+            <div class="campo">
+              <label for="rua">{{ t.rua }}</label>
+              <input id="rua" required maxlength="120" autocomplete="address-line1" [value]="rua()" (input)="campo(rua, $event)">
+            </div>
+            <div class="campo">
+              <label for="complemento">{{ t.complemento }}</label>
+              <input id="complemento" maxlength="80" autocomplete="address-line2" [value]="complemento()" (input)="campo(complemento, $event)">
+            </div>
+          }
+
+          <div class="campo">
+            <label for="horario">{{ modo() === 'delivery' ? t.horarioEntrega : t.horarioRetirada }}</label>
+            <select id="horario" [value]="horario()" (change)="campo(horario, $event)">
+              @for (h of horarios; track h) {
+                <option [value]="h" [selected]="h === horario()">{{ nomeHorario(h) }}</option>
+              }
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- 3. Pagamento -->
+        <fieldset>
+          <legend>{{ t.pagamento }}</legend>
+          <ul class="metodos largo">
+            @for (m of metodos(); track m) {
+              <li>{{ m }}</li>
+            }
+          </ul>
+          <p class="nota largo">{{ t.notaMollie }} <strong>{{ t.modoTeste }}</strong></p>
+        </fieldset>
+      </div>
+
+      <!-- Resumo -->
+      <aside class="resumo" [attr.aria-label]="t.seuPedido">
+        <h2>{{ t.seuPedido }}</h2>
+        @if (resumo(); as r) {
+          <ul class="mini">
+            @for (linha of r.lines; track linha.index + linha.slug) {
+              <li>
+                <img [src]="'img/' + linha.image" alt="">
+                <span class="mini-nome">
+                  {{ linha.quantity }}× {{ linha.name }}
+                  @if (linha.options.length) {
+                    <small>{{ linha.options.join(' · ') }}</small>
+                  }
+                </span>
+                <span>{{ preco(linha.lineTotal) }}</span>
+              </li>
+            }
+          </ul>
+          <div class="resumo-linha"><span>{{ t.subtotal }}</span><span>{{ preco(r.subtotal) }}</span></div>
+          @if (r.discount > 0) {
+            <div class="resumo-linha"><span>{{ t.desconto }} ({{ r.coupon }})</span><span>− {{ preco(r.discount) }}</span></div>
+          }
+          <div class="resumo-linha"><span>{{ t.entrega }}</span><span>{{ taxa() > 0 ? preco(taxa()) : t.gratis }}</span></div>
+          <div class="resumo-total"><span>{{ t.total }}</span><span>{{ preco(total()) }}</span></div>
+
+          <button type="submit" class="pagar" [disabled]="enviando()">
+            {{ enviando() ? t.indo : t.pagar + ' ' + preco(total()) }}
+          </button>
+          @if (erro()) {
+            <p class="erro" role="alert">{{ erro() }}</p>
+          }
+          <p class="termos">{{ t.termos }}</p>
+          <a class="voltar" routerLink="/sacola">{{ t.voltar }}</a>
+        } @else if (cotacao.error()) {
+          <p class="erro" role="alert">{{ t.erroSacola }}</p>
+        } @else {
+          <p role="status">{{ t.carregando }}</p>
+        }
+      </aside>
+    </form>
+  }
+</main>

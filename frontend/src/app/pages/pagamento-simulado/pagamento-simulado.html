@@ -1,0 +1,24 @@
+@let t = i18n.t().simulado;
+
+<main class="pagina">
+  <div class="cartao">
+    <p class="selo">{{ t.selo }}</p>
+    <h1>{{ t.titulo }}</h1>
+    @if (pedido.hasValue()) {
+      @let p = pedido.value();
+      <p class="valor">{{ preco(p) }}</p>
+      <p class="codigo">{{ t.pedido }} {{ p.code }}</p>
+      @if (p.status === 'pending') {
+        <div class="botoes">
+          <button type="button" class="aprovar" [disabled]="enviando()" (click)="responder(true)">{{ t.aprovar }}</button>
+          <button type="button" class="recusar" [disabled]="enviando()" (click)="responder(false)">{{ t.recusar }}</button>
+        </div>
+      } @else {
+        <p>{{ t.jaRespondido }}</p>
+      }
+    } @else if (pedido.error()) {
+      <p role="alert">{{ t.naoAchou }}</p>
+    }
+    <p class="explica">{{ t.explica }}</p>
+  </div>
+</main>

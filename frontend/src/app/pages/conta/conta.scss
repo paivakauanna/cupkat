@@ -1,0 +1,289 @@
+:host {
+  display: block;
+  background: var(--creme);
+}
+.pagina {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 40px clamp(16px, 4vw, 48px) 96px;
+}
+h1 {
+  margin: 0 0 30px;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 0.9;
+}
+.conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+/* ---------- Abas ---------- */
+.abas {
+  flex: 1 1 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.abas button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: none;
+  color: var(--marrom);
+  font: 400 14px 'Poppins', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.abas button.on {
+  background: var(--marrom);
+  color: #fff;
+  font-weight: 500;
+}
+.abas .sair {
+  color: var(--vinho);
+}
+
+/* ---------- Painel ---------- */
+.painel {
+  flex: 999 1 560px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+h2 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.cartao-ronron {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  background: var(--marrom);
+  color: var(--creme);
+}
+.cartao-ronron > div:first-child {
+  flex: 1 1 220px;
+}
+.cartao-ronron p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.cartao-ronron .ronron-titulo {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 38px;
+  line-height: 1;
+}
+.carimbos {
+  display: grid;
+  grid-template-columns: repeat(5, 28px);
+  gap: 8px;
+}
+.carimbos span {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--creme);
+  border-radius: 50%;
+}
+.carimbos span.cheio {
+  background: var(--vinho);
+  border-color: var(--vinho);
+}
+
+.tabela {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th {
+  padding: 10px 12px;
+  border-bottom: 1.5px solid var(--marrom);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e5d9cc;
+  white-space: nowrap;
+}
+td.itens {
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+td.codigo {
+  font-weight: 500;
+}
+td a {
+  color: var(--marrom);
+}
+.selo {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.selo.paid {
+  background: #f3e3ea;
+  color: #7a2e46;
+}
+.selo.pending {
+  background: #fbefd9;
+  color: #6b4310;
+}
+.selo.failed,
+.selo.canceled,
+.selo.expired {
+  background: #eee;
+  color: #555;
+}
+
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.vazio p {
+  margin: 0;
+}
+
+/* ---------- Formulários ---------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.campo input {
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid #cdbba9;
+  background: #fff;
+  color: var(--marrom);
+  font: 400 14px 'Poppins', sans-serif;
+}
+.campo input:focus {
+  outline: 2px solid var(--marrom);
+  outline-offset: -1px;
+}
+.campo input:disabled {
+  background: var(--linha);
+  color: #6b4c42;
+}
+.dica {
+  margin: -8px 0 0;
+  color: #6b4c42;
+  font-size: 12px;
+}
+p.dica {
+  margin: 0;
+}
+.dois {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.marcar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.marcar input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--marrom);
+}
+.salvar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+.botao {
+  min-height: 48px;
+  padding: 0 32px;
+  border: 0;
+  background: var(--marrom);
+  color: #fff;
+  font: 500 14px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.botao-contorno {
+  padding: 12px 24px;
+  border: 1.5px solid var(--marrom);
+  border-radius: 999px;
+  color: var(--marrom);
+  font: 500 13px 'Poppins', sans-serif;
+  text-decoration: none;
+}
+.erro {
+  color: var(--vinho);
+}
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    padding: 28px 16px 64px;
+  }
+  h1 {
+    font-size: 50px;
+  }
+  .abas {
+    flex-direction: row;
+    flex-basis: 100%;
+    max-width: none;
+    overflow-x: auto;
+    gap: 6px;
+  }
+  .abas button {
+    flex: none;
+    width: auto;
+    white-space: nowrap;
+  }
+  .dois {
+    grid-template-columns: 1fr;
+  }
+}

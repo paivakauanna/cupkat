@@ -74,18 +74,168 @@
   justify-content: center;
 }
 
-/* Celular: logo à esquerda e ícones à direita, com espaço entre eles */
+.menu-celular {
+  display: none;
+}
+
+/* ---------- Menu retrátil ---------- */
+/* Computador: uma faixa fina que desce logo abaixo do topo, com os links lado a lado */
+
+/* fundo invisível: só serve para fechar o menu ao clicar fora */
+.menu-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  visibility: hidden;
+}
+.menu-fundo.aberto {
+  visibility: visible;
+}
+
+.menu-painel {
+  position: fixed;
+  top: 72px; /* logo abaixo do topo */
+  left: 0;
+  right: 0;
+  z-index: 9;
+  padding: 18px 24px 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--linha);
+  box-shadow: 0 8px 24px rgba(40, 24, 18, 0.06);
+  opacity: 0;
+  transform: translateY(-10px); /* fechado: um pouco acima e invisível */
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+.menu-painel.aberto {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+/* no computador os idiomas já estão no topo, então o pé do menu fica escondido */
+.menu-pe {
+  display: none;
+}
+
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+}
+.menu-links a {
+  position: relative;
+  font-size: 13px;
+  text-decoration: none;
+  text-transform: lowercase;
+  transition: color 0.2s;
+}
+.menu-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.menu-links a:hover::after,
+.menu-links a.atual::after {
+  transform: scaleX(1); /* sublinhado que cresce ao passar o mouse */
+}
+.menu-links small {
+  margin-left: 4px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
+  vertical-align: super;
+}
+
+.menu-idiomas {
+  display: flex;
+  gap: 8px;
+}
+.menu-idiomas button {
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--marrom);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  cursor: pointer;
+}
+.menu-idiomas button.ativo {
+  opacity: 1;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-painel,
+  .menu-links a {
+    transition: none;
+  }
+}
+
+/* Celular: menu à esquerda, Cupkat no meio, conta e sacola à direita */
 @media (max-width: 640px) {
   .topo {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto 1fr;
     height: 60px;
-    padding: 0 8px 0 16px;
+    padding: 0 8px;
   }
-  .idiomas {
-    display: none;
+  .idiomas,
+  .menu-pc {
+    display: none !important;
+  }
+  .menu-celular {
+    display: flex;
+    justify-self: start;
+    width: 40px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: none;
+    color: var(--marrom);
+    cursor: pointer;
   }
   .logo {
     font-size: 38px;
+  }
+  /* no celular é a mesma faixa que desce, com os links um embaixo do outro */
+  .menu-painel {
+    top: 60px;
+    padding: 8px 24px 20px;
+  }
+  .menu-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .menu-links a {
+    padding: 10px 0; /* área de toque confortável para o dedo */
+    font-size: 15px;
+  }
+  .menu-links a::after {
+    bottom: 7px;
+  }
+  /* os idiomas somem do topo no celular, então aparecem aqui */
+  .menu-pe {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--linha);
+  }
+  .menu-pe > span {
+    display: none;
   }
   .acoes {
     gap: 0;

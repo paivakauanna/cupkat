@@ -1,6 +1,6 @@
 .rodape {
   position: relative;
-  margin-top: 64px;
+  margin-top: 140px; /* espaço entre o botão e o gatinho */
   font-size: 13px;
   line-height: 1.9;
 }
@@ -8,7 +8,8 @@
 /* O gatinho espiando por cima do rodapé */
 .espiando {
   position: absolute;
-  right: 14%;
+  left: 50%;
+  transform: translateX(-50%); /* gatinho no centro */
   top: -58px;
   width: 140px;
   pointer-events: none;
@@ -90,10 +91,10 @@
 
 /* Celular */
 @media (max-width: 640px) {
+  .rodape { margin-top: 104px; }
   .espiando {
     width: 104px;
     top: -43px;
-    right: 8%;
   }
   .faixa {
     gap: 24px 36px;

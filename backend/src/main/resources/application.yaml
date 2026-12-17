@@ -10,6 +10,26 @@ spring:
       ddl-auto: validate
     open-in-view: false
 
+# Endereço do site (para onde a Mollie manda o cliente de volta)
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:4200}
+  # Assina o cookie "lembrar de mim". Em produção, troque por um valor secreto no .env
+  remember-me-key: ${REMEMBER_ME_KEY:cupkat-dev-troque-em-producao}
+
+# Chave da Mollie: vazia = pagamento simulado
+mollie:
+  api-key: ${MOLLIE_API_KEY:}
+  webhook-url: ${MOLLIE_WEBHOOK_URL:}
+
+# Cookie da sessão: HttpOnly (o JavaScript não lê) e SameSite=Lax (outro site não usa)
+server:
+  servlet:
+    session:
+      timeout: 2h
+      cookie:
+        http-only: true
+        same-site: lax
+
 management:
   endpoints:
     web:

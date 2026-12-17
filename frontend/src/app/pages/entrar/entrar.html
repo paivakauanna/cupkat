@@ -1,0 +1,64 @@
+@let t = i18n.t().entrar;
+
+<main class="pagina">
+  <div class="foto">
+    @for (foto of fotos; track foto; let i = $index) {
+      <img [src]="foto" [alt]="i === 0 ? t.fotoAlt : ''" [class.ativa]="i === fotoAtual()" [attr.aria-hidden]="i !== fotoAtual()">
+    }
+    <p>{{ t.frase1 }}<br>{{ t.frase2 }}</p>
+    <div class="pontos">
+      @for (foto of fotos; track foto; let i = $index) {
+        <button type="button" [class.on]="i === fotoAtual()" [attr.aria-label]="t.foto + ' ' + (i + 1)" [attr.aria-current]="i === fotoAtual()" (click)="fotoAtual.set(i)"></button>
+      }
+    </div>
+  </div>
+
+  <div class="lado">
+    <div class="caixa">
+    <div class="abas" role="tablist" [attr.aria-label]="t.acesso">
+      <button type="button" role="tab" [class.on]="aba() === 'entrar'" [attr.aria-selected]="aba() === 'entrar'" (click)="trocar('entrar')">{{ t.entrar }}</button>
+      <button type="button" role="tab" [class.on]="aba() === 'criar'" [attr.aria-selected]="aba() === 'criar'" (click)="trocar('criar')">{{ t.criar }}</button>
+    </div>
+
+    @if (aba() === 'entrar') {
+      <form (submit)="entrar($event)">
+        <h1>{{ t.entrar }}</h1>
+        <label class="campo">{{ t.email }}<input name="email" type="email" required autocomplete="email" [placeholder]="t.emailExemplo"></label>
+        <label class="campo">{{ t.senha }}<input name="senha" type="password" required autocomplete="current-password"></label>
+        <div class="linha">
+          <label class="marcar"><input name="lembrar" type="checkbox"> {{ t.lembrar }}</label>
+          <button type="button" class="link" (click)="esqueci()">{{ t.esqueci }}</button>
+        </div>
+        @if (aviso()) {
+          <p class="aviso" role="status">{{ aviso() }}</p>
+        }
+        <button type="submit" class="botao" [disabled]="enviando()">{{ t.entrar }}</button>
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+        <p class="sem-conta">{{ t.semConta }} <a routerLink="/checkout">{{ t.continuarSemConta }}</a></p>
+      </form>
+    } @else {
+      <form (submit)="criar($event)">
+        <h1>{{ t.criar }}</h1>
+        <label class="campo">{{ t.nome }}<input name="nome" required maxlength="80" autocomplete="name"></label>
+        <div class="dois">
+          <label class="campo">{{ t.email }}<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+          <label class="campo">{{ t.celular }}<input name="celular" type="tel" required pattern="[+0-9 ()\-]{8,30}" autocomplete="tel" [placeholder]="i18n.t().checkout.celularExemplo"></label>
+        </div>
+        <label class="campo">
+          {{ t.senha }}
+          <input name="senha" type="password" required minlength="8" maxlength="72" pattern=".*\d.*" autocomplete="new-password" aria-describedby="regra-senha">
+          <span id="regra-senha" class="dica">{{ t.regraSenha }}</span>
+        </label>
+        <label class="marcar"><input name="termos" type="checkbox" required> {{ t.termos }}</label>
+        <label class="marcar"><input name="novidades" type="checkbox"> {{ t.novidades }}</label>
+        <button type="submit" class="botao" [disabled]="enviando()">{{ t.criarBotao }}</button>
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+      </form>
+    }
+    </div>
+  </div>
+</main>

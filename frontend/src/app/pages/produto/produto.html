@@ -1,0 +1,228 @@
+@let t = i18n.t().produto;
+@let secoes = i18n.t().cardapio.secao;
+
+<main class="pagina">
+  @if (produto.hasValue()) {
+    @let p = produto.value();
+    <!-- Caminho: Cardápio / Categoria / Produto -->
+    <nav class="caminho" aria-label="Caminho">
+      <a routerLink="/cardapio">{{ t.cardapio }}</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ secoes[p.category] }}</span>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ p.name }}</span>
+    </nav>
+
+    <div class="divisoria" aria-hidden="true">
+      <span></span><img src="img/cardapio/peek-marrom.png" alt=""><span></span>
+    </div>
+
+    <div class="destaque">
+      <!-- Galeria: foto grande + miniaturas -->
+      <div class="galeria">
+        <div class="foto">
+          <img [src]="fotos()[fotoAtual()]" [alt]="fotoDoProduto() ? p.name : t.altGaleria">
+          @if (p.favorite) {
+            <span class="selo"><img src="img/cardapio/head-vinho.png" alt="">{{ t.favorito }}</span>
+          }
+        </div>
+        <div class="miniaturas">
+          @for (foto of fotos(); track foto; let i = $index) {
+            <button type="button" [class.ativa]="i === fotoAtual()" [attr.aria-label]="t.verFoto + ' ' + (i + 1)" [attr.aria-pressed]="i === fotoAtual()" (click)="fotoAtual.set(i)">
+              <img [src]="foto" alt="">
+            </button>
+          }
+        </div>
+      </div>
+
+      <section class="painel" [attr.aria-label]="p.name">
+        <div class="painel-topo">
+          <div>
+            <p class="rotulo">{{ secoes[p.category] }}</p>
+            <h1>{{ p.name }}</h1>
+          </div>
+          <span class="painel-preco">{{ preco(p.price, p) }}</span>
+        </div>
+
+        <p class="descricao">{{ p.description }}</p>
+
+        <div class="etiquetas">
+          <span class="etiqueta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Z"/><path d="M5 19 13 11"/></svg>
+            {{ t.dietas[p.diet] }}
+          </span>
+          <span class="etiqueta">{{ p.glutenFree ? t.semGluten : t.comGluten }}</span>
+          <span class="etiqueta">{{ p.caffeineMg > 0 ? t.comCafeina : t.semCafeina }}</span>
+          <span class="etiqueta">{{ t.servico[p.serving] }}@if (p.temperatureC) { · {{ p.temperatureC }} °C}</span>
+        </div>
+
+        @if (tamanhos().length) {
+          <div class="grupo">
+            <p class="rotulo" id="rotulo-tamanho">{{ t.tamanho }}</p>
+            <div class="opcoes" role="group" aria-labelledby="rotulo-tamanho">
+              @for (o of tamanhos(); track o.code) {
+                <button type="button" class="opcao" [class.ativa]="tamanho() === o.code" [attr.aria-pressed]="tamanho() === o.code" (click)="tamanho.set(o.code)">{{ o.name }}</button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (leites().length) {
+          <div class="grupo">
+            <p class="rotulo" id="rotulo-leite">{{ t.leite }}</p>
+            <div class="opcoes" role="group" aria-labelledby="rotulo-leite">
+              @for (o of leites(); track o.code) {
+                <button type="button" class="opcao" [class.ativa]="leite() === o.code" [attr.aria-pressed]="leite() === o.code" (click)="leite.set(o.code)">
+                  {{ o.name }}@if (o.price > 0) { <span class="opcao-preco">{{ acrescimo(o, p) }}</span>}
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (extras().length) {
+          <div class="grupo">
+            <p class="rotulo">{{ t.extras }}</p>
+            @for (o of extras(); track o.code) {
+              <label class="extra">
+                <input type="checkbox" [checked]="extrasEscolhidos().includes(o.code)" (change)="alternarExtra(o.code)">
+                {{ o.name }}
+                <span>{{ acrescimo(o, p) }}</span>
+              </label>
+            }
+          </div>
+        }
+
+        <div class="comprar">
+          <div class="comprar-linha">
+            <div class="contador" role="group" [attr.aria-label]="t.quantidade">
+              <button type="button" [attr.aria-label]="t.menos" [disabled]="quantidade() === 1" (click)="mudarQuantidade(-1)">−</button>
+              <span aria-live="polite">{{ quantidade() }}</span>
+              <button type="button" [attr.aria-label]="t.mais" [disabled]="quantidade() === 20" (click)="mudarQuantidade(1)">+</button>
+            </div>
+            <button type="button" class="adicionar" (click)="adicionar()">
+              + {{ t.adicionar }} · {{ total() }}
+            </button>
+          </div>
+          @if (avisoSacola()) {
+            <p class="aviso" role="status">{{ t.adicionado }} <a routerLink="/sacola">{{ t.verSacola }}</a></p>
+          }
+          <p class="retirada">{{ p.prepMinutes > 1 ? com(t.retiradaEm, p.prepMinutes) : t.retiradaJa }}</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tudo sobre o produto -->
+    <section class="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">{{ t.tudoSobre }} {{ p.name }}</h2>
+      <div class="sobre-grade">
+        <div class="info">
+          <h3>{{ t.ingredientes }}</h3>
+          <p>{{ p.ingredients }}</p>
+          <h3 class="info-sub">{{ t.alergenicos }}</h3>
+          <p>
+            <strong>{{ t.contem }}</strong>
+            @if (alergenos().length) {
+              @for (a of alergenos(); track a; let ultimo = $last) {
+                {{ t.alergenos[a] }}{{ ultimo ? '.' : ', ' }}
+              }
+            } @else {
+              {{ t.nenhum }}
+            }
+          </p>
+          <p><strong>{{ t.podeConter }}</strong> {{ t.tracos }}</p>
+          <p class="info-nota">@if (p.glutenFree) { {{ t.notaSemGluten }} }{{ t.alergiaGrave }}</p>
+        </div>
+
+        <div class="info">
+          <h3>{{ t.nutricao }}</h3>
+          <p class="info-nota">
+            {{ t.porPorcao }}
+            <strong>{{ t.porcoes[p.portion] }}@if (leites().length) { · {{ t.comLeiteIntegral }}}</strong>
+          </p>
+          <table class="nutricao">
+            <tbody>
+              @for (n of nutricao(); track n.nome) {
+                <tr><th scope="row">{{ n.nome }}</th><td>{{ n.valor }}</td></tr>
+              }
+            </tbody>
+          </table>
+          <p class="info-nota">{{ tamanhos().length ? t.valoresOpcoes : t.valores }}</p>
+        </div>
+
+        <div class="info">
+          <h3>{{ t.preparo }}</h3>
+          <ul>
+            <li>
+              @switch (p.serving) {
+                @case ('hot') { {{ com(t.servidoQuente, p.temperatureC) }} }
+                @case ('cold') { {{ t.servidoGelado }} }
+                @default { {{ t.servidoAmbiente }} }
+              }
+            </li>
+            <li>{{ t.louca }}</li>
+            <li>{{ p.prepMinutes > 1 ? com(t.prontoEm, p.prepMinutes) : t.prontoNaHora }}</li>
+            <li>
+              @if (p.caffeineMg > 0) {
+                {{ com(t.cafeinaPorcao, p.caffeineMg) }}@if (p.category === 'cafes') { {{ t.descafeinado }}}
+              } @else {
+                {{ t.semCafeinaTexto }}
+              }
+            </li>
+          </ul>
+          <h3 class="info-sub">{{ t.dieta }}</h3>
+          <p>{{ t.dietaTexto[p.diet] }}@if (p.diet === 'vegetarian' && leites().length && (p.category === 'cafes' || p.category === 'gelados')) { {{ t.dicaAveia }}}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Combina com: um produto de cada outra categoria -->
+    @if (combinaCom().length) {
+      <section class="secao">
+        <h2>{{ t.combina }}</h2>
+        <div class="carrossel">
+          <button type="button" class="pata pata-voltar" [attr.aria-label]="t.anteriores" (click)="rolar(trilho, -1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+          </button>
+          <div class="trilho" #trilho>
+            @for (c of combinaCom(); track c.slug) {
+              <article class="card">
+                <a class="card-foto" [routerLink]="['/produto', c.slug]" tabindex="-1">
+                  <img [src]="'img/' + c.image" [alt]="c.name" loading="lazy">
+                </a>
+                <div class="card-corpo">
+                  <h3><a [routerLink]="['/produto', c.slug]">{{ c.name }}</a></h3>
+                  <p>{{ c.description }}</p>
+                  <div class="card-pe">
+                    <span class="preco">{{ preco(c.price, c) }}</span>
+                    <a class="mais" [routerLink]="['/produto', c.slug]" [attr.aria-label]="t.ver + ': ' + c.name">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+          <button type="button" class="pata" [attr.aria-label]="t.proximos" (click)="rolar(trilho, 1)">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="5.8" r="2.3"/><circle cx="14.5" cy="5.8" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>
+          </button>
+        </div>
+      </section>
+    }
+  } @else if (naoExiste()) {
+    <div class="estado">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p class="estado-titulo">{{ t.sumiuTitulo }}</p>
+      <p>{{ t.sumiuTexto }}</p>
+      <a class="botao" routerLink="/cardapio">{{ t.voltar }}</a>
+    </div>
+  } @else if (produto.error()) {
+    <div class="estado">
+      <img src="img/cardapio/rosto-linha-marrom.png" alt="">
+      <p>{{ t.erro }}</p>
+      <button type="button" class="botao" (click)="produto.reload()">{{ t.tentar }}</button>
+    </div>
+  } @else {
+    <p class="estado" role="status">{{ t.carregando }}</p>
+  }
+</main>

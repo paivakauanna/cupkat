@@ -1,34 +1,36 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { IdiomaService } from '../../i18n/idioma';
 
-// Cada foto tem o nome do arquivo (em public/img) e uma descrição para leitores de tela
-interface Foto {
+// Um favorito é uma foto que também leva para a página do produto.
+// Os nomes são da marca, então não mudam com o idioma.
+interface Favorito {
   arquivo: string;
-  descricao: string;
+  nome: string;
+  slug: string; // o "nome de endereço" do produto: /produto/cinnamon-roll-mia
 }
 
 @Component({
   selector: 'app-home',
+  imports: [RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
 export class Home {
-  protected readonly palavrasDaFaixa =
-    'cupkat · café · cupcake · carinho · miau · cupkat · café · cupcake · carinho · miau · ';
+  // Os textos (inclusive as descrições das fotos) vêm do idioma escolhido
+  protected readonly i18n = inject(IdiomaService);
 
-  protected readonly fotosDoDia: Foto[] = [
-    { arquivo: 'dia1.jpg', descricao: 'Cupcakes e cookies na mesa' },
-    { arquivo: 'dia2.jpg', descricao: 'Latte e café gelado' },
-    { arquivo: 'dia3.jpg', descricao: 'Croissants e café gelado' },
-    { arquivo: 'dia4.jpg', descricao: 'Fatia de bolo com frutas vermelhas' },
-    { arquivo: 'dia5.jpg', descricao: 'Embalagens desenhadas à mão' },
-    { arquivo: 'dia6.jpg', descricao: 'Barista servindo café gelado' },
-  ];
+  // Quantas vezes as palavras da faixa se repetem em cada metade
+  protected readonly repeticoes = [1, 2, 3, 4, 5, 6];
 
-  protected readonly favoritos: Foto[] = [
-    { arquivo: 'fav1.jpg', descricao: 'Latte e café gelado' },
-    { arquivo: 'fav2.jpg', descricao: 'Café gelado com leite' },
-    { arquivo: 'fav3.jpg', descricao: 'Croissant' },
-    { arquivo: 'fav4.jpg', descricao: 'Rolinho de canela' },
-    { arquivo: 'fav5.jpg', descricao: 'Torta de morango' },
+  // Fotos do "Um dia na Cupkat" (em public/img); a descrição de cada uma está em textos.ts
+  protected readonly fotosDoDia = ['dia1.jpg', 'dia2.jpg', 'dia3.jpg', 'dia4.jpg', 'dia5.jpg', 'dia6.jpg'];
+
+  protected readonly favoritos: Favorito[] = [
+    { arquivo: 'fav1.jpg', nome: 'Latte Ronron', slug: 'latte-ronron' },
+    { arquivo: 'fav2.jpg', nome: 'Frajola Gelado', slug: 'frajola-gelado' },
+    { arquivo: 'fav3.jpg', nome: 'Croissant Solzinho', slug: 'croissant-solzinho' },
+    { arquivo: 'fav4.jpg', nome: 'Cinnamon Roll Mia', slug: 'cinnamon-roll-mia' },
+    { arquivo: 'fav5.jpg', nome: 'Bigode de Morango', slug: 'bigode-de-morango' },
   ];
 }

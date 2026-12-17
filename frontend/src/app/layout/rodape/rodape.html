@@ -1,3 +1,6 @@
+@let m = i18n.t().menu;
+@let r = i18n.t().rodape;
+
 <footer class="rodape">
   <img class="espiando" src="img/gato-espiando.png" alt="" aria-hidden="true">
 
@@ -8,22 +11,22 @@
       <span class="slogan">Purrfect Bakery</span>
     </a>
 
-    <nav class="coluna" aria-label="Loja">
-      <a routerLink="/home">Home</a>
-      <a href="#">Cardápio</a>
-      <a href="#">Nossa loja</a>
+    <nav class="coluna" [attr.aria-label]="r.loja">
+      <a routerLink="/home">{{ m.home }}</a>
+      <a routerLink="/cardapio">{{ m.cardapio }}</a>
+      <a routerLink="/loja">{{ m.loja }}</a>
     </nav>
 
     <div class="coluna">
-      <span>Ter – Dom · 8h às 19h</span>
-      <a href="#">Fale conosco</a>
-      <a href="#">Meus pedidos</a>
+      <span>{{ m.horario }}</span>
+      <a routerLink="/contato">{{ m.contato }}</a>
+      <a routerLink="/pedidos">{{ m.pedidos }}</a>
     </div>
 
-    <nav class="coluna" aria-label="Políticas">
-      <a href="#">Política de privacidade</a>
-      <a href="#">Termos de uso</a>
-      <a href="#">Código de ética</a>
+    <nav class="coluna" [attr.aria-label]="r.politicas">
+      <a routerLink="/politicas" [queryParams]="{ aba: 'privacidade' }">{{ r.privacidade }}</a>
+      <a routerLink="/politicas" [queryParams]="{ aba: 'termos' }">{{ r.termos }}</a>
+      <a routerLink="/politicas" [queryParams]="{ aba: 'etica' }">{{ r.etica }}</a>
     </nav>
 
     <div class="coluna pagamento">
@@ -35,12 +38,12 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.5 2.5 2.5 4 5 4"/></svg>
         </a>
       </div>
-      <span class="pequeno">Pagamento seguro via Mollie<br>iDEAL · Cartão · PayPal · Apple Pay</span>
+      <span class="pequeno">{{ r.pagamento }}<br>{{ r.metodos }}</span>
     </div>
   </div>
 
   <div class="creditos">
     <span>Cupkat © {{ ano }}</span>
-    <span>Projeto fictício de portfólio</span>
+    <span>{{ r.ficticio }}</span>
   </div>
 </footer>

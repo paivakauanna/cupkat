@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { IdiomaService } from '../../i18n/idioma';
 
 // Página de entrada: o gatinho se desenha e o botão leva para a Home
 @Component({
@@ -8,4 +9,6 @@ import { RouterLink } from '@angular/router';
   templateUrl: './intro.html',
   styleUrl: './intro.scss'
 })
-export class Intro {}
+export class Intro {
+  protected readonly i18n = inject(IdiomaService);
+}
