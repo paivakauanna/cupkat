@@ -34,12 +34,18 @@ bird:
 
 # Cookie da sessão: HttpOnly (o JavaScript não lê) e SameSite=Lax (outro site não usa)
 server:
+  # Na nuvem (Render) a porta vem da variável PORT
+  port: ${PORT:8080}
+  # O Render fica na frente com HTTPS: assim o Spring sabe que o endereço é https
+  forward-headers-strategy: framework
   servlet:
     session:
       timeout: 2h
       cookie:
         http-only: true
         same-site: lax
+        # Na nuvem (HTTPS), o cookie só viaja criptografado
+        secure: ${COOKIE_SECURE:false}
 
 management:
   endpoints:

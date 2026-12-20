@@ -1,1 +1,4 @@
 .env
+
+# cópia do repositório usada para subir ao GitHub
+*.bundle

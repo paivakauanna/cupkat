@@ -38,7 +38,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // "/error" liberado para que um 404 da API chegue como 404 (e não 403)
                 .requestMatchers("/actuator/health", "/api/**", "/error").permitAll()
-                .anyRequest().authenticated()
+                // As páginas do site (quando o backend serve o Angular, na nuvem) são públicas
+                .anyRequest().permitAll()
             )
             // Sem login: responde 401 (o site mostra a página "Entrar"), em vez de redirecionar
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

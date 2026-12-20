@@ -1,0 +1,27 @@
+# "Blueprint" do Render: cria o site com estas configurações.
+# Os valores marcados com sync: false o Render pede na hora (ficam só lá, nunca no código).
+services:
+  - type: web
+    name: cupkat
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL          # do Neon, no formato jdbc:postgresql://HOST/neondb?sslmode=require
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD  # senha nova da equipe (não use a de teste)
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@cupkat.example
+      - key: APP_PUBLIC_URL
+        value: https://cupkat.onrender.com
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: REMEMBER_ME_KEY
+        generateValue: true
