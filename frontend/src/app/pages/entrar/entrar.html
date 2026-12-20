@@ -27,16 +27,40 @@
         <label class="campo">{{ t.senha }}<input name="senha" type="password" required autocomplete="current-password"></label>
         <div class="linha">
           <label class="marcar"><input name="lembrar" type="checkbox"> {{ t.lembrar }}</label>
-          <button type="button" class="link" (click)="esqueci()">{{ t.esqueci }}</button>
+          <button type="button" class="link" (click)="trocar('esqueci')">{{ t.esqueci }}</button>
         </div>
-        @if (aviso()) {
-          <p class="aviso" role="status">{{ aviso() }}</p>
-        }
         <button type="submit" class="botao" [disabled]="enviando()">{{ t.entrar }}</button>
         @if (erro()) {
           <p class="erro" role="alert">{{ erro() }}</p>
         }
         <p class="sem-conta">{{ t.semConta }} <a routerLink="/checkout">{{ t.continuarSemConta }}</a></p>
+        <button type="button" class="link equipe" (click)="trocar('equipe')">{{ t.equipe }}</button>
+      </form>
+    } @else if (aba() === 'equipe') {
+      <form (submit)="equipe($event)">
+        <h1>{{ t.equipeTitulo }}</h1>
+        <p class="explica">{{ t.equipeTexto }}</p>
+        <label class="campo">{{ t.email }}<input name="email" type="email" required autocomplete="username"></label>
+        <label class="campo">{{ t.senha }}<input name="senha" type="password" required autocomplete="current-password"></label>
+        <button type="submit" class="botao" [disabled]="enviando()">{{ t.equipeBotao }}</button>
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+        <button type="button" class="link" (click)="trocar('entrar')">{{ t.voltarEntrar }}</button>
+      </form>
+    } @else if (aba() === 'esqueci') {
+      <form (submit)="esqueci($event)">
+        <h1>{{ t.esqueciTitulo }}</h1>
+        <p class="explica">{{ t.esqueciTexto }}</p>
+        <label class="campo">{{ t.email }}<input name="email" type="email" required maxlength="120" autocomplete="email" [placeholder]="t.emailExemplo"></label>
+        @if (aviso()) {
+          <p class="aviso" role="status">{{ aviso() }}</p>
+        }
+        <button type="submit" class="botao" [disabled]="enviando()">{{ t.enviarLink }}</button>
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+        <button type="button" class="link" (click)="trocar('entrar')">{{ t.voltarEntrar }}</button>
       </form>
     } @else {
       <form (submit)="criar($event)">

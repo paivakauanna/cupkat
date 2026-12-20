@@ -15,11 +15,22 @@ app:
   public-url: ${APP_PUBLIC_URL:http://localhost:4200}
   # Assina o cookie "lembrar de mim". Em produção, troque por um valor secreto no .env
   remember-me-key: ${REMEMBER_ME_KEY:cupkat-dev-troque-em-producao}
+  # Conta da equipe, criada ao ligar o backend (se ainda não existir).
+  # Estes são valores de teste. Em produção, troque no .env (ADMIN_EMAIL e ADMIN_PASSWORD).
+  admin:
+    email: ${ADMIN_EMAIL:admin@cupkat.example}
+    password: ${ADMIN_PASSWORD:miau-admin-2026}
 
 # Chave da Mollie: vazia = pagamento simulado
 mollie:
   api-key: ${MOLLIE_API_KEY:}
   webhook-url: ${MOLLIE_WEBHOOK_URL:}
+
+# Bird (e-mail e SMS): sem a chave, as mensagens ficam simuladas e aparecem no log
+bird:
+  api-key: ${BIRD_API_KEY:}
+  email-from: ${BIRD_EMAIL_FROM:Cupkat <oi@cupkat.example>}
+  sms-from: ${BIRD_SMS_FROM:Cupkat}
 
 # Cookie da sessão: HttpOnly (o JavaScript não lê) e SameSite=Lax (outro site não usa)
 server:

@@ -39,4 +39,27 @@ describe('Entrar', () => {
     expect(el.querySelector('h1')?.textContent).toContain('Criar conta');
     expect(el.querySelector('input[name=termos]')).toBeTruthy();
   });
+
+  it('"Sou da equipe": conta que não é admin recebe aviso e sai', async () => {
+    const fixture = TestBed.createComponent(Entrar);
+    fixture.detectChanges();
+    const el = fixture.nativeElement as HTMLElement;
+    el.querySelector<HTMLButtonElement>('.link.equipe')!.click();
+    fixture.detectChanges();
+    expect(el.querySelector('h1')?.textContent).toContain('Entrar no painel');
+    el.querySelector<HTMLInputElement>('input[name=email]')!.value = 'ana@example.com';
+    el.querySelector<HTMLInputElement>('input[name=senha]')!.value = 'senha1234';
+    el.querySelector('form')!.dispatchEvent(new Event('submit'));
+
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/auth/login').flush({ name: 'Ana', email: 'ana@example.com', phone: '', marketing: false, admin: false });
+    await new Promise((r) => setTimeout(r));
+    http.match('/api/me').forEach((r) => r.flush({ name: 'Ana', email: 'ana@example.com', phone: '', marketing: false, admin: false }));
+    await new Promise((r) => setTimeout(r));
+    http.expectOne('/api/auth/logout').flush(null);
+    await new Promise((r) => setTimeout(r));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(el.querySelector('.erro')?.textContent).toContain('não é da equipe');
+  });
 });

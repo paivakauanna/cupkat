@@ -253,4 +253,20 @@ public class Product {
     public boolean isActive() {
         return active;
     }
+
+    public BigDecimal getPriceBrl() {
+        return priceBrl;
+    }
+
+    public BigDecimal getPriceEur() {
+        return priceEur;
+    }
+
+    // Mudanças feitas no painel admin (o que vier vazio continua igual)
+    public void updateFromAdmin(BigDecimal priceBrl, BigDecimal priceEur, Boolean active, Boolean favorite) {
+        if (priceBrl != null) this.priceBrl = priceBrl;
+        if (priceEur != null) this.priceEur = priceEur;
+        if (active != null) this.active = active;
+        if (favorite != null) this.favorite = favorite;
+    }
 }

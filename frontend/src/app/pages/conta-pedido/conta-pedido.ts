@@ -30,22 +30,26 @@ export class ContaPedido {
   protected readonly pedido = httpResource<Pedido>(() => `/api/me/orders/${this.code()}`);
   protected readonly p = computed(() => (this.pedido.hasValue() ? this.pedido.value() : undefined));
 
-  // O andamento. Por enquanto vai até "pagamento confirmado":
-  // os outros passos vão ser marcados pela loja no painel admin.
+  // O andamento: pagamento pelo Mollie, e o resto a loja marca no painel admin
   protected readonly passos = computed<Passo[]>(() => {
     const p = this.p();
     if (!p) return [];
     const t = this.i18n.t().contaPedido;
     const entrega = p.fulfillment === 'delivery';
-    const feitos = [true, p.status === 'paid', false, false, false];
+    const etapa = p.stage ? ['new', 'preparing', 'ready', 'done'].indexOf(p.stage) : -1;
+    const pago = p.status === 'paid';
+    const feitos = [true, pago, etapa >= 1, etapa >= 2, etapa >= 3];
     const atual = feitos.indexOf(false);
+    // A hora da última mudança aparece no passo mais recente
+    const ultimo = feitos.lastIndexOf(true);
+    const quandoEtapa = (i: number) => (i === ultimo && i >= 2 && p.stageChangedAt ? this.data(p.stageChangedAt) : '');
     return [
       { titulo: t.recebido, quando: this.data(p.createdAt) },
-      { titulo: p.status === 'paid' || p.status === 'pending' ? t.pago : this.i18n.t().conta.statusNomes[p.status], quando: p.paidAt ? this.data(p.paidAt) : '' },
-      { titulo: t.preparando, quando: '' },
-      { titulo: entrega ? t.saiu : t.pronto, quando: '' },
-      { titulo: entrega ? t.entregue : t.retirado, quando: '' }
-    ].map((passo, i) => ({ ...passo, feito: feitos[i], atual: i === atual && p.status === 'paid' }));
+      { titulo: pago || p.status === 'pending' ? t.pago : this.i18n.t().conta.statusNomes[p.status], quando: p.paidAt ? this.data(p.paidAt) : '' },
+      { titulo: t.preparando, quando: quandoEtapa(2) },
+      { titulo: entrega ? t.saiu : t.pronto, quando: quandoEtapa(3) },
+      { titulo: entrega ? t.entregue : t.retirado, quando: quandoEtapa(4) }
+    ].map((passo, i) => ({ ...passo, feito: feitos[i], atual: i === atual && pago }));
   });
 
   protected preco(valor: number, p: Pedido): string {

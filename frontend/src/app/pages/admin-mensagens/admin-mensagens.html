@@ -1,0 +1,61 @@
+<div class="pagina">
+  <header class="cabeca">
+    <div>
+      <h1>Mensagens</h1>
+      <p class="sub">O que chega pelo “Fale conosco”. Responda por e-mail e marque como respondida.</p>
+    </div>
+  </header>
+
+  @if (erro()) {
+    <p class="aviso" role="alert">{{ erro() }}</p>
+  }
+
+  <section class="lista" aria-label="Mensagens">
+    <div class="abas" role="tablist" aria-label="Filtro">
+      <button type="button" role="tab" [attr.aria-selected]="aba() === 'abertas'" [class.on]="aba() === 'abertas'" (click)="aba.set('abertas')">
+        Para responder <i>{{ abertas().length }}</i>
+      </button>
+      <button type="button" role="tab" [attr.aria-selected]="aba() === 'todas'" [class.on]="aba() === 'todas'" (click)="aba.set('todas')">
+        Todas <i>{{ todas().length }}</i>
+      </button>
+    </div>
+
+    @if (lista.error()) {
+      <p class="vazio" role="alert">Não conseguimos carregar as mensagens.</p>
+    } @else if (mostradas().length === 0 && !lista.isLoading()) {
+      <p class="vazio">{{ aba() === 'abertas' ? 'Tudo respondido por aqui. 🐾' : 'Nenhuma mensagem ainda.' }}</p>
+    } @else {
+      <ul class="mensagens">
+        @for (m of mostradas(); track m.id) {
+          <li [class.respondida]="m.answered">
+            <div class="topo-msg">
+              <div>
+                <b>{{ m.name }}</b>
+                <a [href]="'mailto:' + m.email">{{ m.email }}</a>
+              </div>
+              <span class="quando">{{ data(m.createdAt) }} · {{ m.language.toUpperCase() }}</span>
+            </div>
+            <p class="assunto">
+              <span class="chip">{{ nomeAssunto[m.subject] }}</span>
+              @if (m.orderCode) {
+                <span class="chip">Pedido {{ m.orderCode }}</span>
+              }
+              @if (m.answered) {
+                <span class="chip ok">Respondida</span>
+              }
+            </p>
+            <p class="texto">{{ m.message }}</p>
+            <div class="acoes">
+              <a class="btn" [href]="responder(m)">Responder por e-mail</a>
+              @if (m.answered) {
+                <button type="button" class="btn2" (click)="marcar(m, false)">Reabrir</button>
+              } @else {
+                <button type="button" class="btn2" (click)="marcar(m, true)">Marcar como respondida</button>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>

@@ -1,0 +1,10 @@
+package app.cupkat.backend.aviso;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface NotificationRepository extends JpaRepository<Notification, Long> {
+
+    List<Notification> findByOrderIdOrderByCreatedAt(Long orderId);
+}

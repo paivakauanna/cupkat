@@ -25,4 +25,14 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
             where p.slug = :slug and p.active = true
             """)
     Optional<Product> findActiveBySlug(String slug);
+
+    // Para o painel admin: todos, inclusive os pausados
+    @Query("""
+            select p from Product p
+            join fetch p.category c
+            order by c.position, p.position
+            """)
+    List<Product> findAllForAdmin();
+
+    Optional<Product> findBySlug(String slug);
 }

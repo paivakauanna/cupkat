@@ -3,6 +3,9 @@
 <main class="pagina">
   @if (contas.conta(); as c) {
     <h1>{{ t.oi.replace('{n}', primeiroNome(c.name)) }}</h1>
+    @if (c.admin) {
+      <a class="painel" routerLink="/admin">{{ t.painel }} →</a>
+    }
 
     <div class="conteudo">
       <nav class="abas" [attr.aria-label]="t.titulo">

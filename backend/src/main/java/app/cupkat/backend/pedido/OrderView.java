@@ -21,6 +21,8 @@ public record OrderView(
         Instant createdAt,
         Instant paidAt,
         boolean simulated,
+        String stage, // preparo: new, preparing, ready, done (null antes de pagar)
+        Instant stageChangedAt,
         String paymentId) { // só aparece no detalhe do pedido da conta
 
     // optionCodes serve para o "Pedir de novo" montar a sacola com as mesmas opções
@@ -59,6 +61,8 @@ public record OrderView(
                 order.getCreatedAt(),
                 order.getPaidAt(),
                 "simulated".equals(order.getPaymentProvider()),
+                order.getStage(),
+                order.getStageChangedAt(),
                 withPaymentId ? order.getPaymentId() : null);
     }
 

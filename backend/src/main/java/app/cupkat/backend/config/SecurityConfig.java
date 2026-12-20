@@ -34,6 +34,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 // A conta do cliente exige login
                 .requestMatchers("/api/me/**").authenticated()
+                // O painel admin só para a equipe (cliente logado recebe 403)
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 // "/error" liberado para que um 404 da API chegue como 404 (e não 403)
                 .requestMatchers("/actuator/health", "/api/**", "/error").permitAll()
                 .anyRequest().authenticated()

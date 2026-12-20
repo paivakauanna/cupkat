@@ -9,7 +9,8 @@ public record AccountView(
         boolean emailUpdates,
         boolean smsUpdates,
         boolean marketing,
-        int stamps) { // carimbos do Cartão Ronron (0 a 9)
+        int stamps, // carimbos do Cartão Ronron (0 a 9)
+        boolean admin) { // mostra o link do painel admin
 
     public record Address(String postcode, String street, String complement, String city) {
     }
@@ -18,6 +19,6 @@ public record AccountView(
         Address address = c.getStreet() == null ? null
                 : new Address(c.getPostcode(), c.getStreet(), c.getComplement(), c.getCity());
         return new AccountView(c.getName(), c.getEmail(), c.getPhone(), address,
-                c.isEmailUpdates(), c.isSmsUpdates(), c.isMarketing(), stamps);
+                c.isEmailUpdates(), c.isSmsUpdates(), c.isMarketing(), stamps, c.isAdmin());
     }
 }

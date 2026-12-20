@@ -65,6 +65,11 @@ public class Order {
     @Column(name = "paid_at")
     private Instant paidAt;
 
+    // Preparo (só depois de pago): new, preparing, ready, done
+    private String stage;
+    @Column(name = "stage_changed_at")
+    private Instant stageChangedAt;
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("position")
     private List<OrderItem> items = new ArrayList<>();
@@ -89,8 +94,14 @@ public class Order {
     public void changeStatus(String newStatus) {
         if (OrderStatus.PAID.equals(newStatus) && paidAt == null) {
             paidAt = Instant.now();
+            changeStage(OrderStage.NEW); // entra na fila da cozinha
         }
         this.status = newStatus;
+    }
+
+    public void changeStage(String newStage) {
+        this.stage = newStage;
+        this.stageChangedAt = Instant.now();
     }
 
     public boolean isPending() {
@@ -155,5 +166,7 @@ public class Order {
     public Long getCustomerId() { return customerId; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getPaidAt() { return paidAt; }
+    public String getStage() { return stage; }
+    public Instant getStageChangedAt() { return stageChangedAt; }
     public List<OrderItem> getItems() { return items; }
 }

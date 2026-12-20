@@ -1,0 +1,171 @@
+@use '../../admin/painel';
+
+.aviso.ok {
+  background: #e6efe3;
+  color: #2f5a29;
+}
+
+.aviso.erro {
+  background: #f3e3ea;
+  color: #7a2e46;
+}
+
+.produto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+}
+
+.nome {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #593b32;
+  font: 500 13.5px 'Poppins', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.fav {
+  margin-left: 4px;
+  color: #c08a2b;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+td small {
+  color: #7a5d52;
+}
+
+tr.pausado td:not(:last-child) {
+  opacity: 0.5;
+}
+
+// Botão liga/desliga
+.sw {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #d9c8b8;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: left 0.15s;
+  }
+
+  &[aria-checked='true'] {
+    background: #593b32;
+
+    &::after {
+      left: 21px;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #593b32;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.editar {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #efe2d3;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 13.5px;
+
+  p {
+    margin: 0;
+  }
+
+  h2 {
+    margin: 4px 0 2px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+.cat {
+  color: #7a5d52;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.precos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.f {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+
+  input {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border: 1px solid #d9c8b8;
+    border-radius: 8px;
+    background: #fff;
+    color: #593b32;
+    font: 13.5px 'Poppins', sans-serif;
+  }
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 1100px) {
+  .editar {
+    position: static;
+  }
+}

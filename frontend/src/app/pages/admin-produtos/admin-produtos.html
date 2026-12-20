@@ -1,0 +1,98 @@
+<div class="pagina">
+  <header class="cabeca">
+    <div>
+      <h1>Produtos</h1>
+      <p class="sub">{{ ativos() }} no cardápio · {{ produtos().length - ativos() }} pausados. O que você muda aqui aparece na loja na hora.</p>
+    </div>
+    <label class="busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#97704A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+      <input type="search" aria-label="Buscar produto" placeholder="Buscar produto" [ngModel]="busca()" (ngModelChange)="busca.set($event)" />
+    </label>
+  </header>
+
+  @if (aviso(); as a) {
+    <p [class]="'aviso ' + a.tipo" role="status">{{ a.texto }}</p>
+  }
+
+  <div class="grade">
+    <section class="lista" aria-label="Lista de produtos">
+      <div class="abas" role="tablist" aria-label="Categorias">
+        @for (c of categorias; track c) {
+          <button type="button" role="tab" [attr.aria-selected]="categoria() === c" [class.on]="categoria() === c" (click)="categoria.set(c)">
+            {{ nomeCategoria[c] }} <i>{{ contar(c) }}</i>
+          </button>
+        }
+      </div>
+
+      @if (lista.error()) {
+        <p class="vazio" role="alert">Não conseguimos carregar os produtos.</p>
+      } @else if (filtrados().length === 0 && !lista.isLoading()) {
+        <p class="vazio">Nenhum produto encontrado.</p>
+      } @else {
+        <div class="tabela">
+          <table>
+            <thead>
+              <tr><th scope="col">Produto</th><th scope="col">Preço</th><th scope="col">Dieta</th><th scope="col">No cardápio</th></tr>
+            </thead>
+            <tbody>
+              @for (p of filtrados(); track p.slug) {
+                <tr [class.sel]="selecionado() === p.slug" [class.pausado]="!p.active" (click)="escolher(p)">
+                  <td>
+                    <span class="produto">
+                      <img [src]="'img/' + p.image" alt="" width="44" height="44" loading="lazy" />
+                      <button type="button" class="nome" [attr.aria-pressed]="selecionado() === p.slug" (click)="escolher(p); $event.stopPropagation()">
+                        {{ p.name }}
+                        @if (p.favorite) {
+                          <span class="fav" title="Favorito da casa">★<span class="sr">favorito da casa</span></span>
+                        }
+                      </button>
+                    </span>
+                  </td>
+                  <td>{{ brl(p.priceBrl) }}<br /><small>{{ eur(p.priceEur) }}</small></td>
+                  <td>{{ nomeDieta[p.diet] }}</td>
+                  <td>
+                    <button type="button" class="sw" role="switch" [attr.aria-checked]="p.active" [attr.aria-label]="'Mostrar ' + p.name + ' no cardápio'" [disabled]="salvando()" (click)="alternar(p, $event)"></button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <aside id="editar" class="editar" aria-label="Editar produto">
+      @if (atual(); as p) {
+        <div>
+          <p class="lbl">Editando · {{ p.active ? 'no cardápio' : 'pausado' }}</p>
+          <h2>{{ p.name }}</h2>
+          <p class="cat">{{ nomeCategoria[p.category] }} · {{ nomeDieta[p.diet] }}</p>
+        </div>
+        <img class="foto" [src]="'img/' + p.image" [alt]="p.name" />
+
+        <div class="precos">
+          <label class="f">Preço em R$
+            <input type="number" min="0.5" max="999.99" step="0.1" inputmode="decimal" [ngModel]="form().priceBrl" (ngModelChange)="mudar('priceBrl', $event)" />
+          </label>
+          <label class="f">Preço em €
+            <input type="number" min="0.5" max="999.99" step="0.1" inputmode="decimal" [ngModel]="form().priceEur" (ngModelChange)="mudar('priceEur', $event)" />
+          </label>
+        </div>
+
+        <div class="opcao">
+          <button type="button" class="sw" role="switch" [attr.aria-checked]="form().active" aria-labelledby="txt-ativo" (click)="mudar('active', !form().active)"></button>
+          <span id="txt-ativo">Aparece no cardápio</span>
+        </div>
+        <div class="opcao">
+          <button type="button" class="sw" role="switch" [attr.aria-checked]="form().favorite" aria-labelledby="txt-fav" (click)="mudar('favorite', !form().favorite)"></button>
+          <span id="txt-fav">Selo “favorito da casa”</span>
+        </div>
+
+        <button type="button" class="btn" [disabled]="salvando()" (click)="salvar()">{{ salvando() ? 'Salvando...' : 'Salvar alterações' }}</button>
+        <p class="dica">Nome, descrição e fotos ainda são mudados pelo banco (nas migrations).</p>
+      } @else {
+        <p class="vazio">Escolha um produto na lista para editar.</p>
+      }
+    </aside>
+  </div>
+</div>

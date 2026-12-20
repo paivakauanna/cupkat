@@ -24,6 +24,13 @@ services:
       # Pagamento: sem chave = pagamento simulado
       MOLLIE_API_KEY: ${MOLLIE_API_KEY:-}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:4200}
+      # E-mail e SMS: sem chave = mensagens simuladas (aparecem no log do backend)
+      BIRD_API_KEY: ${BIRD_API_KEY:-}
+      BIRD_EMAIL_FROM: ${BIRD_EMAIL_FROM:-Cupkat <oi@cupkat.example>}
+      BIRD_SMS_FROM: ${BIRD_SMS_FROM:-Cupkat}
+      # Conta da equipe (valores de teste; em produção, defina no .env)
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@cupkat.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-miau-admin-2026}
     ports:
       - "8080:8080"
     depends_on:

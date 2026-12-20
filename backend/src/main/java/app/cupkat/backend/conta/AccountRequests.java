@@ -41,4 +41,13 @@ public final class AccountRequests {
 
     public record Notifications(Boolean emailUpdates, Boolean smsUpdates, Boolean marketing) {
     }
+
+    // "Esqueci minha senha"
+    public record Forgot(@NotBlank @Email @Size(max = 120) String email, String lang) {
+    }
+
+    // Senha nova: mesmas regras do cadastro
+    public record Reset(@NotBlank @Size(max = 200) String token,
+            @NotBlank @Size(min = 8, max = 72) @Pattern(regexp = ".*\\d.*") String password) {
+    }
 }

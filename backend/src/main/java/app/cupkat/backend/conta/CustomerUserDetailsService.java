@@ -21,7 +21,7 @@ public class CustomerUserDetailsService implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email) {
         return customers.findByEmail(email.trim().toLowerCase(Locale.ROOT))
-                .map(c -> User.withUsername(c.getEmail()).password(c.getPasswordHash()).roles("CUSTOMER").build())
+                .map(c -> User.withUsername(c.getEmail()).password(c.getPasswordHash()).roles(c.isAdmin() ? new String[] {"CUSTOMER", "ADMIN"} : new String[] {"CUSTOMER"}).build())
                 .orElseThrow(() -> new UsernameNotFoundException("not found"));
     }
 }

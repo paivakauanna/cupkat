@@ -1,0 +1,403 @@
+// Estilos comuns das páginas do painel admin (lista, abas, tabela, detalhe)
+
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px clamp(16px, 3vw, 40px) 48px;
+}
+
+.cabeca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+
+  h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+  }
+}
+
+.sub {
+  margin: 4px 0 0;
+  color: #7a5d52;
+  font-size: 13.5px;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(320px, 100%);
+  min-height: 42px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid #d9c8b8;
+  border-radius: 8px;
+  background: #fff;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: #593b32;
+    font: 13.5px 'Poppins', sans-serif;
+  }
+
+  &:focus-within {
+    outline: 2px solid #593b32;
+    outline-offset: 1px;
+  }
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 1px solid #efe2d3;
+  border-radius: 10px;
+  background: #fff;
+
+  span {
+    color: #7a5d52;
+    font-size: 12.5px;
+  }
+
+  b {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  small {
+    color: #97704a;
+    font-size: 12px;
+  }
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 24px;
+}
+
+.lista,
+.detalhe {
+  border: 1px solid #efe2d3;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.abas {
+  display: flex;
+  gap: 4px 16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid #efe2d3;
+
+  button {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 4px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: #7a5d52;
+    font: 500 13.5px 'Poppins', sans-serif;
+    cursor: pointer;
+
+    &.on {
+      border-bottom-color: #593b32;
+      color: #593b32;
+    }
+
+    i {
+      padding: 1px 8px;
+      border-radius: 10px;
+      background: #f4ebdf;
+      color: #593b32;
+      font-size: 11.5px;
+      font-style: normal;
+    }
+  }
+}
+
+.tabela {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+th,
+td {
+  padding: 13px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #97704a;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+tbody tr {
+  border-top: 1px solid #f4ebdf;
+  cursor: pointer;
+
+  &:hover {
+    background: #fbf6ee;
+  }
+
+  &.sel {
+    background: #f4ebdf;
+  }
+}
+
+.codigo {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #593b32;
+  font: 600 13.5px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+// A bolinha colorida do status
+.dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #bbb;
+  }
+
+  &.new::before { background: #c2410c; }
+  &.preparing::before { background: #d4a017; }
+  &.ready::before { background: #4e7a47; }
+  &.done::before { background: #97704a; }
+  &.pending::before { background: #d9c8b8; }
+}
+
+.detalhe {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+  font-size: 13.5px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f4ebdf;
+}
+
+.lbl {
+  color: #97704a;
+  font-size: 11px !important;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+  }
+}
+
+.forte {
+  font-weight: 500;
+}
+
+a {
+  color: #593b32;
+}
+
+.endereco {
+  margin-top: 4px !important;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fbf6ee;
+}
+
+.linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  small {
+    color: #7a5d52;
+  }
+
+  &.menor {
+    color: #7a5d52;
+  }
+
+  &.total {
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px dashed #d9c8b8;
+    font-weight: 600;
+  }
+}
+
+.btn,
+.btn2 {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font: 500 14px 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+.btn {
+  border: 0;
+  background: #593b32;
+  color: #fff;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.btn2 {
+  border: 1px solid #d9c8b8;
+  background: #fff;
+  color: #593b32;
+}
+
+.dica {
+  color: #7a5d52;
+  font-size: 12.5px;
+}
+
+.vazio,
+.aviso {
+  margin: 0;
+  padding: 28px 20px;
+  color: #7a5d52;
+  text-align: center;
+}
+
+.aviso {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f3e3ea;
+  color: #7a2e46;
+}
+
+@media (max-width: 1100px) {
+  .grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detalhe {
+    position: static;
+  }
+
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi b {
+    font-size: 18px;
+  }
+}
+
+// Na impressão, só a comanda (o detalhe do pedido)
+@media print {
+  .pagina {
+    padding: 0;
+  }
+
+  .detalhe {
+    border: 0;
+    position: static;
+  }
+}
+
+// Mensagens (e-mail e SMS) que o cliente recebeu
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+
+  small {
+    color: #7a5d52;
+  }
+}
+
+.canal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 22px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #e6efe3;
+  color: #2f5a29;
+  font-size: 10.5px;
+  font-weight: 600;
+
+  &.falhou {
+    background: #f3e3ea;
+    color: #7a2e46;
+  }
+}

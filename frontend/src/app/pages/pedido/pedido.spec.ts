@@ -22,6 +22,8 @@ const PAGO: Pedido = {
   createdAt: '2026-12-17T10:00:00Z',
   paidAt: '2026-12-17T10:01:00Z',
   simulated: true,
+  stage: 'new',
+  stageChangedAt: '2026-12-17T15:00:00Z',
   paymentId: null
 };
 

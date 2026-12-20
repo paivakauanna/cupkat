@@ -22,6 +22,8 @@ const PEDIDO: Pedido = {
   createdAt: '2026-12-17T10:00:00Z',
   paidAt: '2026-12-17T10:01:00Z',
   simulated: false,
+  stage: 'preparing',
+  stageChangedAt: '2026-12-17T15:10:00Z',
   paymentId: 'tr_teste123'
 };
 
@@ -43,7 +45,9 @@ describe('ContaPedido', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelectorAll('li.feito').length).toBe(2);
+    // Pago e já "preparando" (a loja marcou no painel): 3 passos feitos, o próximo é "pronto"
+    expect(el.querySelectorAll('li.feito').length).toBe(3);
+    expect(el.querySelector('li.atual')?.textContent).toContain('Pronto para retirada');
     expect(el.textContent).toContain('tr_teste123');
 
     el.querySelector<HTMLButtonElement>('.botao')!.click();

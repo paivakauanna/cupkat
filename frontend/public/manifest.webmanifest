@@ -1,0 +1,12 @@
+{
+  "name": "Cupkat · Purrfect Bakery",
+  "short_name": "Cupkat",
+  "start_url": "/home",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#593B32",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

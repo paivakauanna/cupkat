@@ -13,6 +13,7 @@ export interface Conta {
   smsUpdates: boolean;
   marketing: boolean;
   stamps: number; // carimbos do Cartão Ronron (0 a 9)
+  admin: boolean; // equipe da loja: vê o link do painel
 }
 
 export interface Endereco {

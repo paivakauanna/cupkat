@@ -1,0 +1,102 @@
+.pagina {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 72px);
+  padding: 48px 20px;
+  box-sizing: border-box;
+  background: var(--creme, #fffdf7);
+  color: var(--marrom, #593b32);
+}
+
+.caixa {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(440px, 100%);
+}
+
+.gato {
+  align-self: flex-start;
+  height: auto;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Reenie Beanie', cursive;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.explica {
+  margin: 0;
+  color: #7a5d52;
+  line-height: 1.5;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+
+  input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    border: 1px solid #d9c8b8;
+    background: #fff;
+    color: inherit;
+    font: 15px 'Poppins', sans-serif;
+  }
+}
+
+.dica {
+  color: #7a5d52;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--marrom, #593b32);
+  color: #fffdf7;
+  font: 500 15px 'Poppins', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+  }
+}
+
+.erro,
+.ok {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.erro {
+  background: #f3e3ea;
+  color: #7a2e46;
+}
+
+.ok {
+  background: #e6efe3;
+  color: #2f5a29;
+}

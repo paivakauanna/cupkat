@@ -43,4 +43,16 @@ public class ContactMessage {
     }
 
     public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getEmail() { return email; }
+    public String getSubject() { return subject; }
+    public String getOrderCode() { return orderCode; }
+    public String getMessage() { return message; }
+    public String getLanguage() { return language; }
+    public Instant getCreatedAt() { return createdAt; }
+    public boolean isAnswered() { return answered; }
+
+    public void setAnswered(boolean answered) {
+        this.answered = answered;
+    }
 }

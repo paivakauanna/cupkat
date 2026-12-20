@@ -287,3 +287,16 @@ p.dica {
     grid-template-columns: 1fr;
   }
 }
+
+// Só a equipe vê: atalho para o painel admin
+.painel {
+  display: inline-block;
+  margin: -8px 0 16px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #f4ebdf;
+  color: #593b32;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}

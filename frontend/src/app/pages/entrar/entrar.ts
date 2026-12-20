@@ -1,3 +1,5 @@
+import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
@@ -14,6 +16,7 @@ export class Entrar {
   protected readonly i18n = inject(IdiomaService);
   private readonly contas = inject(ContaService);
   private readonly router = inject(Router);
+  private readonly http = inject(HttpClient);
 
   // ?voltar=/checkout → depois de entrar, volta para lá
   readonly voltar = input<string>();
@@ -22,7 +25,7 @@ export class Entrar {
   protected readonly fotos = ['img/entrar.jpg', 'img/dia6.jpg', 'img/dia1.jpg', 'img/dia4.jpg'];
   protected readonly fotoAtual = signal(0);
 
-  protected readonly aba = signal<'entrar' | 'criar'>('entrar');
+  protected readonly aba = signal<'entrar' | 'criar' | 'esqueci' | 'equipe'>('entrar');
   protected readonly enviando = signal(false);
   protected readonly erro = signal('');
   protected readonly aviso = signal('');
@@ -36,9 +39,10 @@ export class Entrar {
     }
   }
 
-  protected trocar(aba: 'entrar' | 'criar'): void {
+  protected trocar(aba: 'entrar' | 'criar' | 'esqueci' | 'equipe'): void {
     this.aba.set(aba);
     this.erro.set('');
+    this.aviso.set('');
   }
 
   protected async entrar(evento: Event): Promise<void> {
@@ -66,9 +70,45 @@ export class Entrar {
     );
   }
 
-  // "Esqueci minha senha" precisa de e-mail, que entra na etapa da Bird
-  protected esqueci(): void {
-    this.aviso.set(this.i18n.t().entrar.esqueciAviso);
+  // Login da equipe: só entra quem tem conta de admin, e vai direto para o painel.
+  // A conta de admin não é criada aqui (senão qualquer pessoa viraria admin):
+  // ela nasce sozinha a partir do ADMIN_EMAIL e ADMIN_PASSWORD da configuração.
+  protected async equipe(evento: Event): Promise<void> {
+    const dados = this.ler(evento);
+    if (!dados) return;
+    this.enviando.set(true);
+    this.erro.set('');
+    try {
+      await this.contas.entrar(dados.get('email') as string, dados.get('senha') as string, false);
+      if (!this.contas.conta()?.admin) {
+        await this.contas.sair();
+        this.erro.set(this.i18n.t().entrar.erroNaoAdmin);
+        return;
+      }
+      await this.router.navigateByUrl('/admin');
+    } catch (e) {
+      const status = e instanceof HttpErrorResponse ? e.status : 0;
+      this.erro.set(status === 401 ? this.i18n.t().entrar.erroLogin : this.i18n.t().entrar.erroGeral);
+    } finally {
+      this.enviando.set(false);
+    }
+  }
+
+  // "Esqueci minha senha": o backend sempre responde igual, exista a conta ou não
+  protected async esqueci(evento: Event): Promise<void> {
+    const dados = this.ler(evento);
+    if (!dados) return;
+    this.enviando.set(true);
+    this.erro.set('');
+    try {
+      await firstValueFrom(this.http.post('/api/auth/forgot', { email: dados.get('email'), lang: this.i18n.idioma() }));
+      this.aviso.set(this.i18n.t().entrar.linkEnviado);
+      (evento.target as HTMLFormElement).reset();
+    } catch {
+      this.erro.set(this.i18n.t().entrar.erroGeral);
+    } finally {
+      this.enviando.set(false);
+    }
   }
 
   // O navegador confere os campos (obrigatório, e-mail, mínimo de caracteres)
@@ -87,8 +127,9 @@ export class Entrar {
     this.erro.set('');
     try {
       await acao();
-      // Só aceita voltar para uma página do próprio site
-      const destino = this.voltar()?.startsWith('/') && !this.voltar()!.startsWith('//') ? this.voltar()! : '/conta';
+      // Só aceita voltar para uma página do próprio site; admin sem destino vai para o painel
+      const padrao = this.contas.conta()?.admin ? '/admin' : '/conta';
+      const destino = this.voltar()?.startsWith('/') && !this.voltar()!.startsWith('//') ? this.voltar()! : padrao;
       await this.router.navigateByUrl(destino);
     } catch (e) {
       this.erro.set(mensagem(e instanceof HttpErrorResponse ? e.status : 0));

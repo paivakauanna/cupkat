@@ -27,4 +27,10 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             where o.customer_id = :customerId and o.status = 'paid' and c.slug = 'cafes'
             """)
     int countPaidCoffees(Long customerId);
+
+    // Painel admin: os pedidos mais novos primeiro
+    List<Order> findTop300ByOrderByCreatedAtDesc();
+
+    // Pedidos pagos desde uma hora (para os números do dia)
+    List<Order> findByPaidAtGreaterThanEqual(java.time.Instant since);
 }

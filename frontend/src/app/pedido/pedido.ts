@@ -26,6 +26,8 @@ export interface Pedido {
   createdAt: string;
   paidAt: string | null;
   simulated: boolean;
+  stage: 'new' | 'preparing' | 'ready' | 'done' | null; // preparo, marcado pela loja no painel
+  stageChangedAt: string | null;
   paymentId: string | null; // só no detalhe do pedido da conta
 }
 

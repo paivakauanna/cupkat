@@ -1,0 +1,5 @@
+# O painel admin e a conta não precisam aparecer no Google
+User-agent: *
+Disallow: /admin
+Disallow: /conta
+Disallow: /api/

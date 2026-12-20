@@ -1,0 +1,33 @@
+@let t = i18n.t().redefinir;
+
+<main class="pagina">
+  <div class="caixa">
+    <img class="gato" src="img/gato-logo.png" alt="" width="72">
+    <h1>{{ t.titulo }}</h1>
+
+    @if (!token()) {
+      <p class="erro" role="alert">{{ t.semToken }}</p>
+      <a class="botao" routerLink="/entrar">{{ t.irEntrar }}</a>
+    } @else if (pronto()) {
+      <p class="ok" role="status">{{ t.sucesso }}</p>
+      <a class="botao" routerLink="/entrar">{{ t.irEntrar }}</a>
+    } @else {
+      <p class="explica">{{ t.texto }}</p>
+      <form (submit)="salvar($event)">
+        <label class="campo">
+          {{ t.senhaNova }}
+          <input name="senha" type="password" required minlength="8" maxlength="72" pattern=".*\d.*" autocomplete="new-password" aria-describedby="regra">
+          <span id="regra" class="dica">{{ i18n.t().entrar.regraSenha }}</span>
+        </label>
+        <label class="campo">
+          {{ t.confirmar }}
+          <input name="confirmar" type="password" required minlength="8" maxlength="72" autocomplete="new-password">
+        </label>
+        <button type="submit" class="botao" [disabled]="enviando()">{{ t.salvar }}</button>
+        @if (erro()) {
+          <p class="erro" role="alert">{{ erro() }}</p>
+        }
+      </form>
+    }
+  </div>
+</main>

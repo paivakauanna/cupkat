@@ -256,3 +256,21 @@ h1 {
     grid-template-columns: 1fr;
   }
 }
+
+.explica {
+  margin: -4px 0 4px;
+  color: #7a5d52;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+form > .link {
+  align-self: flex-start;
+}
+
+/* "Sou da equipe": discreto, no fim do formulário */
+form > .link.equipe {
+  align-self: center;
+  font-size: 12px;
+  opacity: 0.75;
+}

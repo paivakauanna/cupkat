@@ -35,15 +35,18 @@ public class AuthController {
     private final SecurityContextRepository contextRepository;
     private final RememberMeServices rememberMe;
     private final AccountService accounts;
+    private final PasswordResetService passwordResets;
 
     public AuthController(CustomerRepository customers, PasswordEncoder encoder, AuthenticationManager authManager,
-            SecurityContextRepository contextRepository, RememberMeServices rememberMe, AccountService accounts) {
+            SecurityContextRepository contextRepository, RememberMeServices rememberMe, AccountService accounts,
+            PasswordResetService passwordResets) {
         this.customers = customers;
         this.encoder = encoder;
         this.authManager = authManager;
         this.contextRepository = contextRepository;
         this.rememberMe = rememberMe;
         this.accounts = accounts;
+        this.passwordResets = passwordResets;
     }
 
     @PostMapping("/register")
@@ -66,6 +69,19 @@ public class AuthController {
         String email = body.email().trim().toLowerCase(Locale.ROOT);
         signIn(email, body.password(), Boolean.TRUE.equals(body.remember()), request, response);
         return accounts.view(email);
+    }
+
+    // Sempre responde 204, exista a conta ou não
+    @PostMapping("/forgot")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void forgot(@Valid @RequestBody AccountRequests.Forgot body) {
+        passwordResets.request(body.email(), body.lang());
+    }
+
+    @PostMapping("/reset")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void reset(@Valid @RequestBody AccountRequests.Reset body) {
+        passwordResets.reset(body.token(), body.password());
     }
 
     private void signIn(String email, String password, boolean remember,

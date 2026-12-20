@@ -35,6 +35,9 @@ public class Customer {
     private boolean smsUpdates;
     private boolean marketing;
 
+    // "customer" ou "admin" (equipe da loja, que entra no painel)
+    private String role = "customer";
+
     @Column(name = "created_at")
     private Instant createdAt;
 
@@ -80,4 +83,16 @@ public class Customer {
     public boolean isEmailUpdates() { return emailUpdates; }
     public boolean isSmsUpdates() { return smsUpdates; }
     public boolean isMarketing() { return marketing; }
+
+    public void changePassword(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public boolean isAdmin() {
+        return "admin".equals(role);
+    }
+
+    public void makeAdmin() {
+        this.role = "admin";
+    }
 }

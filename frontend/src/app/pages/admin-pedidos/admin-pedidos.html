@@ -1,0 +1,135 @@
+<div class="pagina">
+  <header class="cabeca nao-imprimir">
+    <div>
+      <h1>Pedidos</h1>
+      <p class="sub">{{ hoje }} · a lista se atualiza sozinha</p>
+    </div>
+    <label class="busca">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#97704A" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+      <input type="search" aria-label="Buscar pedido ou cliente" placeholder="Buscar pedido ou cliente" (input)="buscar($any($event.target).value)" />
+    </label>
+  </header>
+
+  <section class="kpis nao-imprimir" aria-label="Números de hoje">
+    <div class="kpi"><span>Pedidos pagos hoje</span><b>{{ resumo()?.ordersToday ?? '–' }}</b></div>
+    <div class="kpi"><span>Faturamento hoje</span><b>{{ resumo() ? porMoeda(resumo()!.revenueToday) : '–' }}</b></div>
+    <div class="kpi"><span>Ticket médio</span><b>{{ resumo() ? porMoeda(resumo()!.averageTicket) : '–' }}</b></div>
+    <div class="kpi"><span>Na fila agora</span><b>{{ resumo()?.queue ?? '–' }}</b><small>novos + preparando</small></div>
+  </section>
+
+  <div class="grade">
+    <section class="lista nao-imprimir" aria-label="Lista de pedidos">
+      <div class="abas" role="tablist" aria-label="Status">
+        @for (a of abas; track a) {
+          <button type="button" role="tab" [attr.aria-selected]="aba() === a" [class.on]="aba() === a" (click)="aba.set(a)">
+            {{ nomeAba[a] }} <i>{{ contagem()?.[a] ?? 0 }}</i>
+          </button>
+        }
+      </div>
+
+      @if (lista.error()) {
+        <p class="aviso" role="alert">Não conseguimos carregar os pedidos.</p>
+      } @else if (pedidos().length === 0 && !lista.isLoading()) {
+        <p class="vazio">Nenhum pedido aqui agora.</p>
+      } @else {
+        <div class="tabela">
+          <table>
+            <thead>
+              <tr><th scope="col">Pedido</th><th scope="col">Hora</th><th scope="col">Cliente</th><th scope="col">Tipo</th><th scope="col">Total</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody>
+              @for (p of pedidos(); track p.code) {
+                <tr [class.sel]="selecionado() === p.code" (click)="escolher(p)">
+                  <td>
+                    <button type="button" class="codigo" [attr.aria-pressed]="selecionado() === p.code" (click)="escolher(p); $event.stopPropagation()">{{ p.code }}</button>
+                  </td>
+                  <td>{{ hora(p.createdAt) }}</td>
+                  <td>{{ p.customerName }}</td>
+                  <td>{{ tipo(p) }}</td>
+                  <td>{{ preco(p.total, p.currency) }}</td>
+                  <td><span class="dot" [class]="'dot ' + corStatus(p)">{{ nomeStatus(p) }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <aside id="detalhe" class="detalhe" aria-label="Detalhe do pedido" aria-live="polite">
+      @if (d(); as d) {
+        <div class="bloco">
+          <p class="lbl">Pedido · {{ dataHora(d.createdAt) }} · {{ tipo(d) }}</p>
+          <div class="titulo">
+            <h2>{{ d.code }}</h2>
+            <span [class]="'dot ' + corStatus(d)">{{ nomeStatus(d) }}</span>
+          </div>
+        </div>
+
+        <div class="bloco">
+          <p class="lbl">Cliente</p>
+          <p class="forte">{{ d.customerName }}</p>
+          <p><a [href]="'mailto:' + d.email">{{ d.email }}</a></p>
+          <p>{{ d.phone }}@if (d.smsOptIn) { <small> · aceita SMS</small> }</p>
+          @if (d.fulfillment === 'delivery') {
+            <p class="endereco">{{ d.street }}@if (d.complement) {, {{ d.complement }}}<br />{{ d.postcode }} · {{ d.city }}</p>
+          }
+        </div>
+
+        <div class="bloco">
+          <p class="lbl">Itens</p>
+          @for (l of d.lines; track $index) {
+            <div class="linha">
+              <span>{{ l.quantity }}× {{ l.name }}@if (l.options) {<br /><small>{{ l.options }}</small>}</span>
+              <span>{{ preco(l.lineTotal, d.currency) }}</span>
+            </div>
+          }
+          @if (d.discount > 0) {
+            <div class="linha menor"><span>Desconto ({{ d.coupon }})</span><span>− {{ preco(d.discount, d.currency) }}</span></div>
+          }
+          @if (d.deliveryFee > 0) {
+            <div class="linha menor"><span>Entrega</span><span>{{ preco(d.deliveryFee, d.currency) }}</span></div>
+          }
+          <div class="linha total"><span>Total</span><span>{{ preco(d.total, d.currency) }}</span></div>
+        </div>
+
+        <div class="bloco">
+          <p class="lbl">Pagamento · {{ d.paymentProvider === 'mollie' ? 'Mollie' : 'simulado' }}</p>
+          <p>{{ d.paidAt ? 'Pago em ' + dataHora(d.paidAt) : nomeStatus({ status: d.status, stage: null, fulfillment: d.fulfillment }) }}</p>
+          @if (d.paymentId) {
+            <p><small>{{ d.paymentId }}</small></p>
+          }
+        </div>
+
+        <div class="bloco nao-imprimir">
+          <p class="lbl">Mensagens · Bird</p>
+          @for (m of d.messages; track $index) {
+            <div class="msg">
+              <span class="canal" [class.falhou]="m.status === 'failed'" aria-hidden="true">{{ m.channel === 'sms' ? 'SMS' : '@' }}</span>
+              <span>{{ m.summary }}<br /><small>{{ dataHora(m.createdAt) }} · {{ statusAviso[m.status] }}</small></span>
+            </div>
+          } @empty {
+            <p><small>Nenhuma mensagem ainda.</small></p>
+          }
+        </div>
+
+        @if (d.nextStage) {
+          <button type="button" class="btn nao-imprimir" [disabled]="salvando()" (click)="avancar(d, d.nextStage)">
+            {{ salvando() ? 'Salvando...' : textoAvancar(d) }}
+          </button>
+          @if (d.nextStage === 'ready' && d.smsOptIn) {
+            <p class="dica nao-imprimir">O cliente recebe um SMS avisando que está pronto.</p>
+          }
+        }
+        @if (erro()) {
+          <p class="aviso nao-imprimir" role="alert">{{ erro() }}</p>
+        }
+        <button type="button" class="btn2 nao-imprimir" (click)="imprimir()">Imprimir comanda</button>
+      } @else if (detalhe.isLoading()) {
+        <p class="vazio">Carregando...</p>
+      } @else {
+        <p class="vazio">Escolha um pedido na lista para ver os detalhes.</p>
+      }
+    </aside>
+  </div>
+</div>

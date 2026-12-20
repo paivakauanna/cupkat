@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.security.SecureRandom;
 import java.util.List;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,11 +26,14 @@ public class OrderService {
     private final CartService cart;
     private final OrderRepository orders;
     private final PaymentGateway payments;
+    private final ApplicationEventPublisher events;
 
-    public OrderService(CartService cart, OrderRepository orders, PaymentGateway payments) {
+    public OrderService(CartService cart, OrderRepository orders, PaymentGateway payments,
+            ApplicationEventPublisher events) {
         this.cart = cart;
         this.orders = orders;
         this.payments = payments;
+        this.events = events;
     }
 
     // Taxa de entrega em cada moeda
@@ -86,7 +90,7 @@ public class OrderService {
     public OrderView find(String code) {
         Order order = load(code);
         if (order.isPending() && order.getPaymentId() != null) {
-            order.changeStatus(payments.status(order));
+            updatePayment(order, payments.status(order));
         }
         return OrderView.of(order);
     }
@@ -104,7 +108,7 @@ public class OrderService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         if (order.isPending() && order.getPaymentId() != null) {
-            order.changeStatus(payments.status(order));
+            updatePayment(order, payments.status(order));
         }
         return OrderView.of(order, true);
     }
@@ -128,7 +132,7 @@ public class OrderService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         if (order.isPending()) {
-            order.changeStatus(approve ? OrderStatus.PAID : OrderStatus.FAILED);
+            updatePayment(order, approve ? OrderStatus.PAID : OrderStatus.FAILED);
         }
         return OrderView.of(order);
     }
@@ -138,7 +142,16 @@ public class OrderService {
     public void paymentChanged(String paymentId) {
         orders.findByPaymentId(paymentId)
                 .filter(Order::isPending)
-                .ifPresent(o -> o.changeStatus(payments.status(o)));
+                .ifPresent(o -> updatePayment(o, payments.status(o)));
+    }
+
+    // Muda o status do pagamento. Se acabou de ser pago, avisa (vira o e-mail de confirmação).
+    private void updatePayment(Order order, String newStatus) {
+        boolean wasPaid = OrderStatus.PAID.equals(order.getStatus());
+        order.changeStatus(newStatus);
+        if (!wasPaid && OrderStatus.PAID.equals(newStatus)) {
+            events.publishEvent(new OrderEvents.Paid(order.getId()));
+        }
     }
 
     private String startPayment(Order order) {
